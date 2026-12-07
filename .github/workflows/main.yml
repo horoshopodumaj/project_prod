@@ -49,7 +49,7 @@ concurrency:
   cancel-in-progress: true
 jobs:
   build-and-ui-testing:
-    runs-on: ubuntu-latest
+    runs-on: windows-2022
     needs: [checks]
     concurrency: ci-${{ github.ref }}
     environment:
@@ -92,7 +92,7 @@ jobs:
         uses: actions/deploy-pages@v4
 
   checks:
-    runs-on: ubuntu-latest
+    runs-on: windows-2022
     strategy:
       matrix:
         node-version: [ 17.x ]
