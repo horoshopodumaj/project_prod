@@ -682,6 +682,15 @@
         "MANAGER"
       ],
       "avatar": "https://cdn-icons-png.flaticon.com/512/6596/6596121.png"
+    },
+    {
+      "id": "4",
+      "username": "testuser",
+      "password": "123",
+      "roles": [
+        "ADMIN"
+      ],
+      "avatar": "https://cdn-icons-png.flaticon.com/512/6596/6596121.png"
     }
   ],
   "profile": [
