@@ -86,6 +86,7 @@ jobs:
         if: always()
         with:
           path: '.loki'
+          include-hidden-files: true 
       - name: Deploy to GitHub Pages
         id: deployment
         if: always()
