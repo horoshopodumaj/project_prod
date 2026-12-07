@@ -102,7 +102,7 @@ jobs:
         with:
           node-version: ${{ matrix.node-version }}
       - name: install modules
-        run: npm ci --force
+        run: npm ci --legacy-peer-deps
       - name: linting typescript
         run: npm run lint:ts
         if: always()
