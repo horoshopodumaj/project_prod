@@ -20,7 +20,9 @@ export const ArticleRecommendationsList: React.FC<ArticleRecommendationsListProp
     }
 
     return (
-        <VStack gap='8' className={classNames('', {}, [className])}>
+        <VStack gap='8'
+            data-testid='ArticleRecommendationsList'
+            className={classNames('', {}, [className])}>
             <Text size={TextSize.L} title={t('Рекомендации')}/>
             <ArticleList
                 articles={articles}

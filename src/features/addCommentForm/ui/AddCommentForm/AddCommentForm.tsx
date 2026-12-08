@@ -45,16 +45,19 @@ const AddCommentForm: React.FC<AddCommentFormProps> = (props) => {
     return (
         <DymanicModuleLoader reducers={reducers}>
             <HStack justify='between' max 
+                data-testid="AddCommentForm"
                 className={classNames(cls.addCommentForm, {}, [className])}>
                 <Input 
                     className={cls.input}
                     placeholder={t('Комментарий')}
                     value={text}
                     onChange={onCommentTextChange}
+                    data-testid="AddCommentForm.Input"
                 />
                 <Button 
                     theme={ButtonTheme.OUTLINE}
                     onClick={onSendHandler}
+                    data-testid="AddCommentForm.Button"
                 >
                     {t('Сохранить')}
                 </Button>

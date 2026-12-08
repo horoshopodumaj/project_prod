@@ -53,7 +53,8 @@ export const Flex: React.FC<FlexProps> = (props) => {
         align='center',
         direction='row',
         gap,
-        max
+        max,
+        ...otherProps
     } = props;
 
 
@@ -70,7 +71,9 @@ export const Flex: React.FC<FlexProps> = (props) => {
     }
 
     return (
-        <div className={classNames(cls.flex, mods, classes)}>
+        <div className={classNames(cls.flex, mods, classes)}
+            {...otherProps}
+        >
             {children}
         </div>
     );

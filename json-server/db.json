@@ -549,6 +549,152 @@
           ]
         }
       ]
+    },
+    {
+      "title": "Python news",
+      "subtitle": "Что нового в JS за 2022 год?",
+      "img": "https://habrastorage.org/getpro/habr/post_images/d49/8d3/817/d498d381796001c1acbb991bb52bc199.webp",
+      "views": 5204,
+      "createdAt": "26.02.2022",
+      "userId": "1",
+      "type": [
+        "IT"
+      ],
+      "blocks": [],
+      "id": "JqyAl-v"
+    },
+    {
+      "title": "Python news",
+      "subtitle": "Что нового в JS за 2022 год?",
+      "img": "https://habrastorage.org/getpro/habr/post_images/d49/8d3/817/d498d381796001c1acbb991bb52bc199.webp",
+      "views": 5204,
+      "createdAt": "26.02.2022",
+      "userId": "1",
+      "type": [
+        "IT"
+      ],
+      "blocks": [],
+      "id": "eBuSPRR"
+    },
+    {
+      "title": "Python news",
+      "subtitle": "Что нового в JS за 2022 год?",
+      "img": "https://habrastorage.org/getpro/habr/post_images/d49/8d3/817/d498d381796001c1acbb991bb52bc199.webp",
+      "views": 5204,
+      "createdAt": "26.02.2022",
+      "userId": "1",
+      "type": [
+        "IT"
+      ],
+      "blocks": [],
+      "id": "7MDrlrV"
+    },
+    {
+      "title": "Python news",
+      "subtitle": "Что нового в JS за 2022 год?",
+      "img": "https://habrastorage.org/getpro/habr/post_images/d49/8d3/817/d498d381796001c1acbb991bb52bc199.webp",
+      "views": 5204,
+      "createdAt": "26.02.2022",
+      "userId": "1",
+      "type": [
+        "IT"
+      ],
+      "blocks": [],
+      "id": "muWvAWD"
+    },
+    {
+      "title": "Python news",
+      "subtitle": "Что нового в JS за 2022 год?",
+      "img": "https://habrastorage.org/getpro/habr/post_images/d49/8d3/817/d498d381796001c1acbb991bb52bc199.webp",
+      "views": 5204,
+      "createdAt": "26.02.2022",
+      "userId": "1",
+      "type": [
+        "IT"
+      ],
+      "blocks": [],
+      "id": "2bHShQO"
+    },
+    {
+      "title": "Python news",
+      "subtitle": "Что нового в JS за 2022 год?",
+      "img": "https://habrastorage.org/getpro/habr/post_images/d49/8d3/817/d498d381796001c1acbb991bb52bc199.webp",
+      "views": 5204,
+      "createdAt": "26.02.2022",
+      "userId": "1",
+      "type": [
+        "IT"
+      ],
+      "blocks": [],
+      "id": "oIJjcsp"
+    },
+    {
+      "title": "Python news",
+      "subtitle": "Что нового в JS за 2022 год?",
+      "img": "https://habrastorage.org/getpro/habr/post_images/d49/8d3/817/d498d381796001c1acbb991bb52bc199.webp",
+      "views": 5204,
+      "createdAt": "26.02.2022",
+      "userId": "1",
+      "type": [
+        "IT"
+      ],
+      "blocks": [],
+      "id": "_Etww0c"
+    },
+    {
+      "id": "fL1i-Qe"
+    },
+    {
+      "title": "Python news",
+      "subtitle": "Что нового в JS за 2022 год?",
+      "img": "https://habrastorage.org/getpro/habr/post_images/d49/8d3/817/d498d381796001c1acbb991bb52bc199.webp",
+      "views": 5204,
+      "createdAt": "26.02.2022",
+      "userId": "1",
+      "type": [
+        "IT"
+      ],
+      "blocks": [],
+      "id": "cCxcu-h"
+    },
+    {
+      "title": "Python news",
+      "subtitle": "Что нового в JS за 2022 год?",
+      "img": "https://habrastorage.org/getpro/habr/post_images/d49/8d3/817/d498d381796001c1acbb991bb52bc199.webp",
+      "views": 5204,
+      "createdAt": "26.02.2022",
+      "userId": "1",
+      "type": [
+        "IT"
+      ],
+      "blocks": [],
+      "id": "PYRdWuW"
+    },
+    {
+      "title": "TEST ARTICLE",
+      "subtitle": "Что нового в JS за 2022 год?",
+      "img": "https://habrastorage.org/getpro/habr/post_images/d49/8d3/817/d498d381796001c1acbb991bb52bc199.webp",
+      "views": 5204,
+      "createdAt": "26.02.2022",
+      "userId": "1",
+      "type": [
+        "IT"
+      ],
+      "blocks": [],
+      "id": "rnYA-52"
+    },
+    {
+      "title": "TEST ARTICLE",
+      "subtitle": "Что нового в JS за 2022 год?",
+      "img": "https://habrastorage.org/getpro/habr/post_images/d49/8d3/817/d498d381796001c1acbb991bb52bc199.webp",
+      "views": 5204,
+      "createdAt": "26.02.2022",
+      "userId": "1",
+      "type": [
+        "IT"
+      ],
+      "blocks": [],
+      "id": "0eFiqW8"
     }
   ],
   "comments": [
@@ -755,6 +901,13 @@
       "rate": 3,
       "feedback": "",
       "id": "XF7sVCE"
+    },
+    {
+      "articleId": "9",
+      "userId": "1",
+      "rate": 5,
+      "feedback": "",
+      "id": "wl7eOVE"
     }
   ],
   "profile-ratings": [

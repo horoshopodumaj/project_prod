@@ -63,12 +63,15 @@ export const RatingCard: React.FC<RatingCardProps> = (props) => {
                 placeholder={t('Ваш отзыв')}
                 value={feedback}
                 onChange={setFeedback}
+                data-testid="RatingCard.Input"
             />
         </>
     )
 
     return (
-        <Card className={classNames('', {}, [className])} max>
+        <Card className={classNames('', {}, [className])} max
+            data-testid="RatingCard"
+        >
             <VStack align='center' gap='8'>
                 <Text title={starsCount ? t('Спасибо за оценку') : title}/>
                 <StarRating size={40} onSelect={onSelectStars} selectedStars={starsCount}/>
@@ -81,9 +84,11 @@ export const RatingCard: React.FC<RatingCardProps> = (props) => {
                             <Button 
                                 theme={ButtonTheme.OUTLINE_RED} 
                                 onClick={onCancelHandler}
+                                data-testid="RatingCard.Cancel"
                             >{t('Отменить')}</Button>
                             <Button 
                                 onClick={onAcceptHandler}
+                                data-testid="RatingCard.Send"
                             >{t('Отправить')}</Button>
                         </HStack>
                     </VStack>

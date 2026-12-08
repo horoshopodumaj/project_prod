@@ -18,6 +18,7 @@ const CommentCard: React.FC<CommentCardProps> = (props) => {
     if(isLoading) {
         return (
             <VStack gap='8' max 
+                data-testid="CommentCard.Loading"
                 className={classNames(cls.commentCard, {}, [className, cls.loading])}>
                 <div className={cls.header}>
                     <Skeleton width={30} height={30} border='50%'/>
@@ -31,12 +32,15 @@ const CommentCard: React.FC<CommentCardProps> = (props) => {
     if(!comment) return null;
 
     return (
-        <VStack gap='8' max className={classNames(cls.commentCard, {}, [className])}>
+        <VStack gap='8' max className={classNames(cls.commentCard, {}, [className])}
+            data-testid="CommentCard.Content"
+        >
             <AppLink to={getRouteProfile(comment.user.id)} className={cls.header}>
                 <Avatar size={30} src={comment.user.avatar}/>
                 <Text className={cls.username} title={comment.user.username}/>
             </AppLink>
-            <Text className={cls.text} text={comment.text}/>
+            <Text className={cls.text} text={comment.text}
+            />
         </VStack>
     );
 }   

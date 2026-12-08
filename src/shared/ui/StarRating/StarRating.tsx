@@ -54,6 +54,8 @@ export const StarRating: React.FC<StarRatingProps> = (props) => {
                     onMouseLeave={onLeave}
                     onMouseEnter={onHover(starNumber)}
                     onClick={onClick(starNumber)}
+                    data-testid={`StarRating.${starNumber}`}
+                    data-selected={currentStarsCount >= starNumber}
                     //УДАЛИТЬ после fixа webpack!!!
                     //eslint-disable-next-line 
                     viewBox='0 0 24 22'
