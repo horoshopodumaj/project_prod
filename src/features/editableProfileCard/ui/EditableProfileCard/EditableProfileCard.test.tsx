@@ -55,19 +55,19 @@ describe('features/EditableProfileCard test', ()=> {
 
         
 
-        await userEvent.clear(screen.getByTestId('ProfileCard.firstname'))
-        await userEvent.clear(screen.getByTestId('ProfileCard.lastname'))
+        await userEvent.clear(screen.getByTestId('ProfileCard-firstname'))
+        await userEvent.clear(screen.getByTestId('ProfileCard-lastname'))
 
-        await userEvent.type(screen.getByTestId('ProfileCard.firstname'), 'user')
-        await userEvent.type(screen.getByTestId('ProfileCard.lastname'), 'user')
+        await userEvent.type(screen.getByTestId('ProfileCard-firstname'), 'user')
+        await userEvent.type(screen.getByTestId('ProfileCard-lastname'), 'user')
 
-        expect(screen.getByTestId('ProfileCard.firstname')).toHaveValue('user')
-        expect(screen.getByTestId('ProfileCard.lastname')).toHaveValue('user')
+        expect(screen.getByTestId('ProfileCard-firstname')).toHaveValue('user')
+        expect(screen.getByTestId('ProfileCard-lastname')).toHaveValue('user')
 
         await userEvent.click(screen.getByTestId('EditableProfileCardHeader.CancelButton'))
 
-        expect(screen.getByTestId('ProfileCard.firstname')).toHaveValue('name')
-        expect(screen.getByTestId('ProfileCard.lastname')).toHaveValue('admin')
+        expect(screen.getByTestId('ProfileCard-firstname')).toHaveValue('name')
+        expect(screen.getByTestId('ProfileCard-lastname')).toHaveValue('admin')
 
     });
 
@@ -75,7 +75,7 @@ describe('features/EditableProfileCard test', ()=> {
         ComponentRender(<EditableProfileCard id='1'/>, options)
         await userEvent.click(screen.getByTestId('EditableProfileCardHeader.EditButton'));
 
-        await userEvent.clear(screen.getByTestId('ProfileCard.firstname'))
+        await userEvent.clear(screen.getByTestId('ProfileCard-firstname'))
 
         await userEvent.click(screen.getByTestId('EditableProfileCardHeader.SaveButton'))
 
@@ -89,9 +89,9 @@ describe('features/EditableProfileCard test', ()=> {
         ComponentRender(<EditableProfileCard id='1'/>, options)
         await userEvent.click(screen.getByTestId('EditableProfileCardHeader.EditButton'));
 
-        await userEvent.clear(screen.getByTestId('ProfileCard.firstname'))
+        await userEvent.clear(screen.getByTestId('ProfileCard-firstname'))
 
-        await userEvent.type(screen.getByTestId('ProfileCard.firstname'), 'user')
+        await userEvent.type(screen.getByTestId('ProfileCard-firstname'), 'user')
 
         await userEvent.click(screen.getByTestId('EditableProfileCardHeader.SaveButton'))
 

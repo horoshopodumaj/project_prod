@@ -715,6 +715,17 @@
       "city": "Erevan",
       "username": "user",
       "avatar": "https://cdn-icons-png.flaticon.com/512/6596/6596121.png"
+    },
+    {
+      "id": "4",
+      "first": "Пользователь",
+      "lastname": "Тестовый",
+      "age": 54,
+      "currency": "RUB",
+      "country": "Russia",
+      "city": "Moscow",
+      "username": "testuser",
+      "avatar": "https://cdn-icons-png.flaticon.com/512/6596/6596121.png"
     }
   ],
   "article-ratings": [
