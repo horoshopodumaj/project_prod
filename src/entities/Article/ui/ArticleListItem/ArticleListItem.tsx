@@ -39,7 +39,9 @@ export const ArticleListItem: React.FC<ArticleListItemProps> = (props) => {
         const textBlock = article.blocks.find(
             (block)=> block.type === ArticleBlockType.TEXT) as ArticleTextBlock;
         return (
-            <div className={classNames(cls.articleListItem, {}, [className, cls[view]])}>
+            <div 
+                data-testid='ArticleListItem'
+                className={classNames(cls.articleListItem, {}, [className, cls[view]])}>
 
                 <Card className={cls.card}>
                     <div className={cls.header}>
@@ -84,6 +86,7 @@ export const ArticleListItem: React.FC<ArticleListItemProps> = (props) => {
             target={target}
             className={classNames(cls.articleListItem, {}, [className, cls[view]])}
             to={getRouteArticleDetails(article.id)}
+            data-testid='ArticleListItem'
         >
             <Card className={cls.card}>
                 <div className={cls.imageWrapper}>

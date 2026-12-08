@@ -52,14 +52,18 @@ export const ArticleList: React.FC<ArticleListProps> = (props) => {
 
     if(!isLoading && !articles.length) {
         return (
-            <div className={classNames(cls.articleList, {}, [className, cls[view]])}>
+            <div className={classNames(cls.articleList, {}, [className, cls[view]])}
+                data-testid='ArticleListEmpty'
+            >
                 <Text title={t('Статьи не найдены')}/>
             </div>
         )
     }
 
     return (
-        <div className={classNames(cls.articleList, {}, [className, cls[view]])}>
+        <div className={classNames(cls.articleList, {}, [className, cls[view]])}
+            data-testid="ArticleList"
+        >
             {articles?.length > 0 
                 ? articles.map(renderArticle)
                 : null}

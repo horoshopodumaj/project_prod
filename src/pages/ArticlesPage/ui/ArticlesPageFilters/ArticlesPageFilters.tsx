@@ -95,6 +95,7 @@ export const ArticlesPageFilters: React.FC<ArticlesPageFiltersProps> = (props) =
             </div>
             <Card className={cls.search}>
                 <Input
+                    data-testid='ArticlesPage.search'
                     placeholder={t('Поиск')} 
                     value={search} 
                     onChange={onChangeSearch}/>
