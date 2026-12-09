@@ -18,7 +18,15 @@ describe('Пользователь заходит на страницу стат
     it('Подгрузились рекомендации', () => {
         cy.getByTestId('ArticleRecommendationsList').should('exist')
     })
-    it('И ставит оценку', () => {
+    it('И оставляет комментарий', () => {
+        cy.getByTestId('ArticleDetails.Info').should('exist')
+        cy.getByTestId('AddCommentForm').scrollIntoView()
+        cy.addComment('Тестовый комментарий')
+        cy.getByTestId('CommentCard.Content').should('have.length', 1)
+        
+    })
+    it('И ставит оценку (на стабах)', () => {
+        cy.intercept("GET", '**/articles/*', { fixture: 'article-details.json'})
         cy.getByTestId('ArticleDetails.Info').should('exist')
         cy.getByTestId('RatingCard').scrollIntoView()
         cy.setRate(5, 'feedback')
