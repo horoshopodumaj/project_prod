@@ -3,7 +3,7 @@ import { Suspense } from 'react';
 import { Loader } from '@/shared/ui/Loader';
 
 export const SuspenceDecorator = (StoryComponent: Story) => (
-    <Suspense fallback={<Loader/>}>
-        <StoryComponent/>
+    <Suspense fallback={<Loader />}>
+        <StoryComponent />
     </Suspense>
 );

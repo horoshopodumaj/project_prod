@@ -4,7 +4,6 @@ import { useTranslation } from 'react-i18next';
 import { memo, useCallback } from 'react';
 import { Country } from '../../model/types/country';
 
-
 interface CountrySelectorProps {
     className?: string;
     value?: Country;
@@ -13,21 +12,23 @@ interface CountrySelectorProps {
 }
 
 const options = [
-    {value: Country.Armenia, content: Country.Armenia},
-    {value: Country.Russia, content: Country.Russia},
-    {value: Country.Belarus, content: Country.Belarus},
-    {value: Country.Georgia, content: Country.Georgia},
-    {value: Country.China, content: Country.China},
-]
+    { value: Country.Armenia, content: Country.Armenia },
+    { value: Country.Russia, content: Country.Russia },
+    { value: Country.Belarus, content: Country.Belarus },
+    { value: Country.Georgia, content: Country.Georgia },
+    { value: Country.China, content: Country.China },
+];
 
 export const CountrySelector: React.FC<CountrySelectorProps> = memo((props) => {
     const { className, value, onChange, readonly } = props;
-    const {t} = useTranslation();
+    const { t } = useTranslation();
 
-    const onChangeHandler = useCallback((value: string)=> {
-        onChange?.(value as Country)
-    }, [onChange])
-
+    const onChangeHandler = useCallback(
+        (value: string) => {
+            onChange?.(value as Country);
+        },
+        [onChange],
+    );
 
     return (
         <ListBox
@@ -38,12 +39,11 @@ export const CountrySelector: React.FC<CountrySelectorProps> = memo((props) => {
             onChange={onChangeHandler}
             items={options}
             readonly={readonly}
-            direction='top right'
+            direction="top right"
         />
-
     );
-})
+});
 
-CountrySelector.displayName ="CountrySelector";
+CountrySelector.displayName = 'CountrySelector';
 
 export default CountrySelector;

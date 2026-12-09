@@ -14,44 +14,47 @@ import { TestProps } from '@/shared/types/testType';
 interface PageProps extends TestProps {
     className?: string;
     children: ReactNode;
-    onScrollEnd?: ()=> void;
+    onScrollEnd?: () => void;
 }
 
 export const Page: React.FC<PageProps> = (props) => {
     const { className, children, onScrollEnd } = props;
-    const wrapperRef = useRef() as MutableRefObject<HTMLDivElement>
+    const wrapperRef = useRef() as MutableRefObject<HTMLDivElement>;
     const triggerRef = useRef() as MutableRefObject<HTMLDivElement>;
     const dispatch = useAppDispatch();
     const { pathname } = useLocation();
-    const scrollPosition = useSelector((state: StateSchema) => getUIScrollByPath(state, pathname))
-
+    const scrollPosition = useSelector((state: StateSchema) =>
+        getUIScrollByPath(state, pathname),
+    );
 
     useInfiniteScroll({
-        triggerRef, 
+        triggerRef,
         wrapperRef,
-        callback: onScrollEnd
-    })
+        callback: onScrollEnd,
+    });
 
-    useInitialEffect(()=> {
-        wrapperRef.current.scrollTop =  scrollPosition;
-    })
+    useInitialEffect(() => {
+        wrapperRef.current.scrollTop = scrollPosition;
+    });
 
-    const onScroll = useThrottle((e: UIEvent<HTMLDivElement>)=> {
-        dispatch(uiActions.setScrollPosition({
-            position: e.currentTarget.scrollTop,
-            path: pathname
-        }))
-    }, 500)
+    const onScroll = useThrottle((e: UIEvent<HTMLDivElement>) => {
+        dispatch(
+            uiActions.setScrollPosition({
+                position: e.currentTarget.scrollTop,
+                path: pathname,
+            }),
+        );
+    }, 500);
 
     return (
-        <main ref={wrapperRef}
+        <main
+            ref={wrapperRef}
             className={classNames(cls.page, {}, [className])}
             onScroll={onScroll}
             data-testid={props['data-testid'] ?? 'Page'}
         >
             {children}
-            {onScrollEnd &&  <div className={cls.trigger} ref={triggerRef}/>}
+            {onScrollEnd && <div className={cls.trigger} ref={triggerRef} />}
         </main>
     );
-}
-
+};

@@ -10,13 +10,13 @@ export default {
         backgroundColor: { control: 'color' },
     },
     args: {
-        to: '/'
-    }
+        to: '/',
+    },
 } as ComponentMeta<typeof CountrySelector>;
 
-const Template: ComponentStory<typeof CountrySelector> = (args) => <CountrySelector {...args} />;
+const Template: ComponentStory<typeof CountrySelector> = (args) => (
+    <CountrySelector {...args} />
+);
 
 export const Primary = Template.bind({});
 Primary.args = {};
-
-

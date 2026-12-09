@@ -1,22 +1,19 @@
-
-import { fireEvent, screen} from '@testing-library/react'
+import { fireEvent, screen } from '@testing-library/react';
 import { ComponentRender } from '@/shared/lib/tests/componentRender/ComponentRender';
 import Sidebar from './Sidebar';
 
-
-describe('Sidebar', ()=> {
-    test('Test render', ()=> {
-        ComponentRender(<Sidebar/>)
-        expect(screen.getByTestId('sidebar')).toBeInTheDocument()
+describe('Sidebar', () => {
+    test('Test render', () => {
+        ComponentRender(<Sidebar />);
+        expect(screen.getByTestId('sidebar')).toBeInTheDocument();
     });
 
-    test('Test toggle', ()=> {
-        ComponentRender(<Sidebar/>);
+    test('Test toggle', () => {
+        ComponentRender(<Sidebar />);
         const toggleButton = screen.getByTestId('sidebar-toggle');
 
-        expect(screen.getByTestId('sidebar')).toBeInTheDocument()
+        expect(screen.getByTestId('sidebar')).toBeInTheDocument();
         fireEvent.click(toggleButton);
-        expect(screen.getByTestId('sidebar')).toHaveClass('collapsed')
+        expect(screen.getByTestId('sidebar')).toHaveClass('collapsed');
     });
-
-})
+});

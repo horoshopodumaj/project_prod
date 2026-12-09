@@ -1,5 +1,5 @@
-import { User } from "@/entities/User";
-import { ArticleBlockType, ArticleType } from "../const/const";
+import { User } from '@/entities/User';
+import { ArticleBlockType, ArticleType } from '../const/const';
 
 export interface ArticleBlockBase {
     id: string;
@@ -11,7 +11,7 @@ export interface ArticleCodeBlock extends ArticleBlockBase {
     code: string;
 }
 
-export interface ArticleImageBlock extends ArticleBlockBase{
+export interface ArticleImageBlock extends ArticleBlockBase {
     type: ArticleBlockType.IMAGE;
     title: string;
     src: string;
@@ -23,7 +23,10 @@ export interface ArticleTextBlock extends ArticleBlockBase {
     paragraphs: string[];
 }
 
-export type ArticleBlock = ArticleCodeBlock | ArticleImageBlock |ArticleTextBlock;
+export type ArticleBlock =
+    | ArticleCodeBlock
+    | ArticleImageBlock
+    | ArticleTextBlock;
 
 export interface Article {
     id: string;
@@ -33,6 +36,6 @@ export interface Article {
     img: string;
     views: number;
     createdAt: string;
-    type: ArticleType[],
-    blocks: ArticleBlock[]
+    type: ArticleType[];
+    blocks: ArticleBlock[];
 }

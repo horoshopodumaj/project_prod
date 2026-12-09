@@ -1,56 +1,67 @@
-import { MutableRefObject, useCallback, useEffect, useRef, useState } from "react";
+import {
+    MutableRefObject,
+    useCallback,
+    useEffect,
+    useRef,
+    useState,
+} from 'react';
 
 interface UseModalProps {
-    onClose: ()=> void;
+    onClose: () => void;
     isOpen?: boolean;
     lazy?: boolean;
     animationDelay: number;
 }
 
-
-
-export function useModal({onClose, isOpen, lazy, animationDelay}: UseModalProps) {
-    const timeRef = useRef() as MutableRefObject<ReturnType <typeof setTimeout>>;
+export function useModal({
+    onClose,
+    isOpen,
+    lazy,
+    animationDelay,
+}: UseModalProps) {
+    const timeRef = useRef() as MutableRefObject<ReturnType<typeof setTimeout>>;
 
     const [isClosing, setIsClosing] = useState(false);
     const [isMounted, setIsMounted] = useState(false);
 
-    useEffect(()=> {
-        if(isOpen) {
-            setIsMounted(true)
+    useEffect(() => {
+        if (isOpen) {
+            setIsMounted(true);
         }
-    }, [isOpen])
+    }, [isOpen]);
 
     const close = useCallback(() => {
-        if(onClose) {
-            setIsClosing(true)
-            timeRef.current = setTimeout(()=> {
+        if (onClose) {
+            setIsClosing(true);
+            timeRef.current = setTimeout(() => {
                 onClose();
-                setIsClosing(false)
-            }, animationDelay)
+                setIsClosing(false);
+            }, animationDelay);
         }
-    }, [onClose, animationDelay])
+    }, [onClose, animationDelay]);
 
-    const onKeyDown = useCallback((e: KeyboardEvent) => {
-        if(e.key === 'Escape') {
-            close()
-        }
-    }, [close])
+    const onKeyDown = useCallback(
+        (e: KeyboardEvent) => {
+            if (e.key === 'Escape') {
+                close();
+            }
+        },
+        [close],
+    );
 
-    useEffect(()=> {
-        if(isOpen) {
-            window.addEventListener('keydown', onKeyDown)
+    useEffect(() => {
+        if (isOpen) {
+            window.addEventListener('keydown', onKeyDown);
         }
-        return ()=> {
+        return () => {
             clearTimeout(timeRef.current);
-            window.removeEventListener('keydown', onKeyDown)
-        }
-    }, [isOpen, onKeyDown])
-    
+            window.removeEventListener('keydown', onKeyDown);
+        };
+    }, [isOpen, onKeyDown]);
 
     return {
-        isClosing, 
+        isClosing,
         isMounted,
         close,
-    }
+    };
 }

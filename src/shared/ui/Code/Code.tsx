@@ -2,7 +2,7 @@ import { classNames } from '@/shared/lib/classNames/classNames';
 import cls from './Code.module.scss';
 
 import Button, { ButtonTheme } from '../Button/Button';
-import CopyIcon from '@/shared/assets/icons/copy-20-20.svg'
+import CopyIcon from '@/shared/assets/icons/copy-20-20.svg';
 import { useCallback } from 'react';
 
 interface CodeProps {
@@ -13,21 +13,20 @@ interface CodeProps {
 export const Code: React.FC<CodeProps> = (props) => {
     const { className, text } = props;
 
-
-    const onCopy = useCallback(()=> {
-        navigator.clipboard.writeText(text)
-    }, [text])
-
+    const onCopy = useCallback(() => {
+        navigator.clipboard.writeText(text);
+    }, [text]);
 
     return (
         <pre className={classNames(cls.code, {}, [className])}>
-            <Button className={cls.copyBtn} theme={ButtonTheme.CLEAR} onClick={onCopy}>
-                <CopyIcon className={cls.copyIcon}/>
+            <Button
+                className={cls.copyBtn}
+                theme={ButtonTheme.CLEAR}
+                onClick={onCopy}
+            >
+                <CopyIcon className={cls.copyIcon} />
             </Button>
-            <code >
-                {text}
-            </code>      
+            <code>{text}</code>
         </pre>
-        
     );
-}
+};

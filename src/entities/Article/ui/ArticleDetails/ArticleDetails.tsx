@@ -1,31 +1,31 @@
 import { classNames } from '@/shared/lib/classNames/classNames';
 import cls from './ArticleDetails.module.scss';
-import { DymanicModuleLoader, ReducersList } from 
-    '@/shared/lib/components/DymanicModuleLoader/DymanicModuleLoader';
+import {
+    DymanicModuleLoader,
+    ReducersList,
+} from '@/shared/lib/components/DymanicModuleLoader/DymanicModuleLoader';
 import { articleDetailsReducer } from '../../model/slice/articleDetailsSlice';
 import { memo, useCallback, useEffect } from 'react';
 import { useAppDispatch } from '@/shared/lib/hooks/useAppDispatch/useAppDispatch';
-import { fetchArticleById } from 
-    '../../model/services/fetchArticleById/fetchArticleById';
+import { fetchArticleById } from '../../model/services/fetchArticleById/fetchArticleById';
 import { useSelector } from 'react-redux';
-import { getArticleDetailsData, getArticleDetailsError, getArticleDetailsIsLoading } from 
-    '../../model/selectors/articleDetails';
+import {
+    getArticleDetailsData,
+    getArticleDetailsError,
+    getArticleDetailsIsLoading,
+} from '../../model/selectors/articleDetails';
 import { HStack, Icon, Text, VStack } from '@/shared';
 import { useTranslation } from 'react-i18next';
 import { TextAlign, TextSize } from '@/shared/ui/Text';
 import { Skeleton } from '@/shared/ui/Skeleton';
 import { Avatar } from '@/shared/ui/Avatar';
-import EyeIcon from '@/shared/assets/icons/eye-20-20.svg'
-import CalendarIcon from '@/shared/assets/icons/calendar-20-20.svg'
+import EyeIcon from '@/shared/assets/icons/eye-20-20.svg';
+import CalendarIcon from '@/shared/assets/icons/calendar-20-20.svg';
 import { ArticleBlock } from '../../model/types/article';
-import { ArticleBlockType } from "../../model/const/const";
+import { ArticleBlockType } from '../../model/const/const';
 import { ArticleCodeBlockComponent } from '../ArticleCodeBlockComponent/ArticleCodeBlockComponent';
-import { ArticleImageBlockComponent } from 
-    '../ArticleImageBlockComponent/ArticleImageBlockComponent';
-import { ArticleTextBlockComponent } from 
-    '../ArticleTextBlockComponent/ArticleTextBlockComponent';
-
-
+import { ArticleImageBlockComponent } from '../ArticleImageBlockComponent/ArticleImageBlockComponent';
+import { ArticleTextBlockComponent } from '../ArticleTextBlockComponent/ArticleTextBlockComponent';
 
 interface ArticleDetailsProps {
     className?: string;
@@ -34,117 +34,131 @@ interface ArticleDetailsProps {
 
 const reducers: ReducersList = {
     articleDetails: articleDetailsReducer,
-}
+};
 
 const ArticleDetails = (props: ArticleDetailsProps) => {
     const { className, id } = props;
     const dispatch = useAppDispatch();
-    const {t} = useTranslation();
+    const { t } = useTranslation();
 
     const isLoading = useSelector(getArticleDetailsIsLoading);
     const error = useSelector(getArticleDetailsError);
     const article = useSelector(getArticleDetailsData);
 
-    const renderBlock = useCallback((block: ArticleBlock)=> {
-        switch(block.type) {
-        case ArticleBlockType.CODE:
-            return <ArticleCodeBlockComponent key={block.id} className={cls.block} block={block}/>
-        case ArticleBlockType.IMAGE:
-            return <ArticleImageBlockComponent key={block.id} className={cls.block} block={block} />
-        case ArticleBlockType.TEXT:
-            return <ArticleTextBlockComponent key={block.id} className={cls.block} block={block}/>
-        default:
-            return null;
+    const renderBlock = useCallback((block: ArticleBlock) => {
+        switch (block.type) {
+            case ArticleBlockType.CODE:
+                return (
+                    <ArticleCodeBlockComponent
+                        key={block.id}
+                        className={cls.block}
+                        block={block}
+                    />
+                );
+            case ArticleBlockType.IMAGE:
+                return (
+                    <ArticleImageBlockComponent
+                        key={block.id}
+                        className={cls.block}
+                        block={block}
+                    />
+                );
+            case ArticleBlockType.TEXT:
+                return (
+                    <ArticleTextBlockComponent
+                        key={block.id}
+                        className={cls.block}
+                        block={block}
+                    />
+                );
+            default:
+                return null;
         }
-    }, [])
+    }, []);
 
-    useEffect(()=> {
-        if(__PROJECT__ !== 'storybook') {
-            dispatch(fetchArticleById(id))
+    useEffect(() => {
+        if (__PROJECT__ !== 'storybook') {
+            dispatch(fetchArticleById(id));
         }
     }, [dispatch, id]);
 
     let content;
 
-    if(isLoading) {
-        content  = (
+    if (isLoading) {
+        content = (
             <>
-                <Skeleton 
+                <Skeleton
                     width={200}
                     height={200}
-                    border='50%'
+                    border="50%"
                     className={cls.avatar}
                 />
-                <Skeleton 
-                    width={300}
-                    height={32}
-                    className={cls.title}
-                />
-                <Skeleton 
-                    width={300}
-                    height={24}
-                    className={cls.skeleton}
-                />
-                <Skeleton 
+                <Skeleton width={300} height={32} className={cls.title} />
+                <Skeleton width={300} height={24} className={cls.skeleton} />
+                <Skeleton
                     width={'100%'}
                     height={200}
                     className={cls.skeleton}
                 />
-                <Skeleton 
+                <Skeleton
                     width={'100%'}
                     height={200}
                     className={cls.skeleton}
                 />
             </>
-        )
-    } else if(error) {
-        content  = (
+        );
+    } else if (error) {
+        content = (
             <Text
                 title={t('Произошла ошибка при загрузке статьи')}
                 align={TextAlign.CENTER}
             />
-        )
+        );
     } else {
         content = (
             <>
-                <HStack justify='center' max className={cls.avatarWrapper}>
-                    <Avatar 
-                        size={200} 
+                <HStack justify="center" max className={cls.avatarWrapper}>
+                    <Avatar
+                        size={200}
                         src={article?.img}
                         className={cls.avatar}
                     />
                 </HStack>
-                <VStack gap='4' data-testid='ArticleDetails.Info'>
-                    <Text 
+                <VStack gap="4" data-testid="ArticleDetails.Info">
+                    <Text
                         className={cls.title}
                         title={article?.title}
                         text={article?.subtitle}
                         size={TextSize.L}
                     />
-                    <HStack gap='8' className={cls.articleInfo}>
-                        <Icon Svg={EyeIcon} className={cls.icon}/>
-                        <Text text={String(article?.views)}/>
+                    <HStack gap="8" className={cls.articleInfo}>
+                        <Icon Svg={EyeIcon} className={cls.icon} />
+                        <Text text={String(article?.views)} />
                     </HStack>
 
-                    <HStack gap='8' className={cls.articleInfo}>
+                    <HStack gap="8" className={cls.articleInfo}>
                         <Icon Svg={CalendarIcon} className={cls.icon} />
-                        <Text text={article?.createdAt}/>
+                        <Text text={article?.createdAt} />
                     </HStack>
                 </VStack>
                 {article?.blocks.map(renderBlock)}
             </>
-        )
+        );
     }
 
     return (
         <DymanicModuleLoader reducers={reducers}>
-            <VStack gap='16' max className={classNames(cls.articleDetails, {}, [className])}>
+            <VStack
+                gap="16"
+                max
+                className={classNames(cls.articleDetails, {}, [className])}
+            >
                 {content}
             </VStack>
         </DymanicModuleLoader>
     );
-}
+};
 
-ArticleDetails.displayName ="ArticleDetails";
+ArticleDetails.displayName = 'ArticleDetails';
 
 export default memo(ArticleDetails);

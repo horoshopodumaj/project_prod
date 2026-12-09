@@ -1,9 +1,8 @@
 import React from 'react';
 import { ComponentStory, ComponentMeta } from '@storybook/react';
-import { Text, TextSize, TextTheme }from './Text';
+import { Text, TextSize, TextTheme } from './Text';
 import { ThemeDecorator } from '@/shared/config/storybook/ThemeDecorator/ThemeDecorator';
 import { Theme } from '@/shared/const/theme';
-
 
 export default {
     title: 'shared/Text',
@@ -25,7 +24,7 @@ export const Error = Template.bind({});
 Error.args = {
     title: 'Title lorem insum',
     text: 'text text text text',
-    theme: TextTheme.ERROR
+    theme: TextTheme.ERROR,
 };
 
 export const OnlyTitle = Template.bind({});
@@ -43,37 +42,37 @@ PrimaryDark.args = {
     title: 'Title lorem insum',
     text: 'text text text text',
 };
-PrimaryDark.decorators = [ThemeDecorator(Theme.DARK)]
+PrimaryDark.decorators = [ThemeDecorator(Theme.DARK)];
 
 export const OnlyTitleDark = Template.bind({});
 OnlyTitleDark.args = {
     title: 'Title lorem insum',
 };
-OnlyTitleDark.decorators = [ThemeDecorator(Theme.DARK)]
+OnlyTitleDark.decorators = [ThemeDecorator(Theme.DARK)];
 
 export const OnlyTextDark = Template.bind({});
 OnlyTextDark.args = {
     text: 'Title lorem insum',
 };
-OnlyTextDark.decorators = [ThemeDecorator(Theme.DARK)]
+OnlyTextDark.decorators = [ThemeDecorator(Theme.DARK)];
 
 export const SizeL = Template.bind({});
 SizeL.args = {
     title: 'Title lorem insum',
     text: 'text text text text',
-    size: TextSize.L
+    size: TextSize.L,
 };
 
 export const SizeM = Template.bind({});
 SizeM.args = {
     title: 'Title lorem insum',
     text: 'text text text text',
-    size: TextSize.M
+    size: TextSize.M,
 };
 
 export const SizeS = Template.bind({});
 SizeS.args = {
     title: 'Title lorem insum',
     text: 'text text text text',
-    size: TextSize.S
+    size: TextSize.S,
 };

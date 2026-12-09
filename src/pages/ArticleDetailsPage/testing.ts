@@ -1,3 +1,3 @@
-import { articlesDetailsReducer } from "./model/slices";
+import { articlesDetailsReducer } from './model/slices';
 
-export { articlesDetailsReducer }
+export { articlesDetailsReducer };

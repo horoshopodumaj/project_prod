@@ -2,12 +2,15 @@ import { classNames, Mods } from '@/shared/lib/classNames/classNames';
 import cls from './Flex.module.scss';
 import { ReactNode } from 'react';
 
-export type FlexJustify = 'center' | 'start' | 'end' | 'between'
-export type FlexAlign = 'center' | 'start' | 'end'
-export type FlexDirection = 'row' | 'column'
-export type FlexGap = '8' | '4' | '16' | '32'
+export type FlexJustify = 'center' | 'start' | 'end' | 'between';
+export type FlexAlign = 'center' | 'start' | 'end';
+export type FlexDirection = 'row' | 'column';
+export type FlexGap = '8' | '4' | '16' | '32';
 
-type DivProps = React.DetailedHTMLProps<React.HTMLAttributes<HTMLDivElement>, HTMLDivElement>
+type DivProps = React.DetailedHTMLProps<
+    React.HTMLAttributes<HTMLDivElement>,
+    HTMLDivElement
+>;
 
 export interface FlexProps extends DivProps {
     className?: string;
@@ -19,62 +22,58 @@ export interface FlexProps extends DivProps {
     max?: boolean;
 }
 
-
 const justifyClasses: Record<FlexJustify, string> = {
     start: cls.justifyStart,
     center: cls.justifyCenter,
     end: cls.justifyEnd,
     between: cls.justifyBetween,
-}
+};
 
 const alignClasses: Record<FlexAlign, string> = {
     start: cls.alignStart,
     center: cls.alignCenter,
     end: cls.alignEnd,
-}
+};
 
 const directionClasses: Record<FlexDirection, string> = {
     row: cls.directionRow,
     column: cls.directionColumn,
-}
+};
 
 const gapClasses: Record<FlexGap, string> = {
     '4': cls.gap4,
     '8': cls.gap8,
     '16': cls.gap16,
     '32': cls.gap32,
-}
+};
 
 export const Flex: React.FC<FlexProps> = (props) => {
-    const { 
-        className, 
+    const {
+        className,
         children,
-        justify='start',
-        align='center',
-        direction='row',
+        justify = 'start',
+        align = 'center',
+        direction = 'row',
         gap,
         max,
         ...otherProps
     } = props;
 
-
     const classes = [
-        className, 
-        justifyClasses[justify], 
-        alignClasses[align], 
+        className,
+        justifyClasses[justify],
+        alignClasses[align],
         directionClasses[direction],
-        gap && gapClasses[gap]
-    ]
+        gap && gapClasses[gap],
+    ];
 
-    const mods: Mods ={
-        [cls.max]: max
-    }
+    const mods: Mods = {
+        [cls.max]: max,
+    };
 
     return (
-        <div className={classNames(cls.flex, mods, classes)}
-            {...otherProps}
-        >
+        <div className={classNames(cls.flex, mods, classes)} {...otherProps}>
             {children}
         </div>
     );
-}
+};

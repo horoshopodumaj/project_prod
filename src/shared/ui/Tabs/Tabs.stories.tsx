@@ -20,19 +20,19 @@ Primary.args = {
     tabs: [
         {
             value: 'IT',
-            content: 'IT'
+            content: 'IT',
         },
         {
             value: 'Экономика',
-            content: 'Экономика'
+            content: 'Экономика',
         },
         {
             value: 'Политика',
-            content: 'Политика'
+            content: 'Политика',
         },
     ],
     value: 'Экономика',
-    onTabClick: action('onTabClick')
+    onTabClick: action('onTabClick'),
 };
 
 export const Dark = Template.bind({});
@@ -40,19 +40,18 @@ Dark.args = {
     tabs: [
         {
             value: 'IT',
-            content: 'IT'
+            content: 'IT',
         },
         {
             value: 'Экономика',
-            content: 'Экономика'
+            content: 'Экономика',
         },
         {
             value: 'Политика',
-            content: 'Политика'
+            content: 'Политика',
         },
     ],
     value: 'Экономика',
-    onTabClick: action('onTabClick')
+    onTabClick: action('onTabClick'),
 };
 Dark.decorators = [ThemeDecorator(Theme.DARK)];
-

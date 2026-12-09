@@ -8,7 +8,6 @@ import { memo } from 'react';
 import { useTheme } from '@/shared/lib/hooks/useTheme/useTheme';
 import { Theme } from '@/shared/const/theme';
 
-
 interface ThemeSwitcherProps {
     className?: string;
 }
@@ -16,20 +15,18 @@ interface ThemeSwitcherProps {
 const ThemeSwitcher: React.FC<ThemeSwitcherProps> = memo((props) => {
     const { className } = props;
 
-    const {theme, toggleTheme} = useTheme()
+    const { theme, toggleTheme } = useTheme();
 
     return (
-        <Button 
+        <Button
             theme={ButtonTheme.CLEAR}
             className={classNames('', {}, [className])}
             onClick={toggleTheme}
         >
-            {theme === Theme.DARK ? <DarkIcon /> : <LightIcon/>}
+            {theme === Theme.DARK ? <DarkIcon /> : <LightIcon />}
         </Button>
     );
-})
+});
 
-
-
-ThemeSwitcher.displayName = 'ThemeSwitcher'; 
+ThemeSwitcher.displayName = 'ThemeSwitcher';
 export default ThemeSwitcher;

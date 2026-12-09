@@ -3,7 +3,7 @@
  * https://jestjs.io/docs/configuration
  */
 
-import path from "path";
+import path from 'path';
 
 export default {
     // All imported modules in your tests should be mocked automatically
@@ -17,26 +17,13 @@ export default {
 
     // Automatically clear mock calls, instances and results before every test
     clearMocks: true,
-    testEnvironment: "jsdom",
-    coveragePathIgnorePatterns: [
-        "\\\\node_modules\\\\"
-    ],
-    moduleDirectories: [
-        "node_modules"
-    ],
-    moduleFileExtensions: [
-        "js",
-        "jsx",
-        "ts",
-        "tsx",
-        "json",
-        "node"
-    ],
-    modulePaths: ["<rootDir>src"],
+    testEnvironment: 'jsdom',
+    coveragePathIgnorePatterns: ['\\\\node_modules\\\\'],
+    moduleDirectories: ['node_modules'],
+    moduleFileExtensions: ['js', 'jsx', 'ts', 'tsx', 'json', 'node'],
+    modulePaths: ['<rootDir>src'],
     rootDir: '../../',
-    testMatch: [
-        '<rootDir>src/**/*(*.)@(spec|test).[tj]s?(x)'
-    ],
+    testMatch: ['<rootDir>src/**/*(*.)@(spec|test).[tj]s?(x)'],
     setupFilesAfterEnv: ['<rootDir>config/jest/setupTests.ts'],
     moduleNameMapper: {
         '\\.s?css$': 'identity-obj-proxy',
@@ -46,17 +33,20 @@ export default {
     globals: {
         __IS_DEV__: true,
         __API__: '',
-        __PROJECT__: 'jest'
+        __PROJECT__: 'jest',
     },
-    "reporters": [
-        "default",
-        ["jest-html-reporters", {
-            "publicPath": "<rootDir>/reports/unit",
-            "filename": "report.html",
-            //"openReport": true,
-            "inlineSource": true,
-        }]
-    ]
+    reporters: [
+        'default',
+        [
+            'jest-html-reporters',
+            {
+                publicPath: '<rootDir>/reports/unit',
+                filename: 'report.html',
+                //"openReport": true,
+                inlineSource: true,
+            },
+        ],
+    ],
     // Indicates whether the coverage information should be collected while executing the test
     // collectCoverage: false,
 
@@ -67,7 +57,6 @@ export default {
     // coverageDirectory: undefined,
 
     // An array of regexp pattern strings used to skip coverage collection
-
 
     // Indicates which provider should be used to instrument code for coverage
     // coverageProvider: "babel",
@@ -99,19 +88,16 @@ export default {
     // globalTeardown: undefined,
 
     // A set of global variables that need to be available in all test environments
-    // 
+    //
 
     // The maximum amount of workers used to run your tests. Can be specified as % or a number. E.g. maxWorkers: 10% will use 10% of your CPU amount + 1 as the maximum worker number. maxWorkers: 2 will use a maximum of 2 workers.
     // maxWorkers: "50%",
 
     // An array of directory names to be searched recursively up from the requiring module's location
 
-
     // An array of file extensions your modules use
 
-
     // A map from regular expressions to module names or to arrays of module names that allow to stub out resources with a single module
-
 
     // An array of regexp pattern strings, matched against all module paths before considered 'visible' to the module loader
     // modulePathIgnorePatterns: [],
@@ -144,7 +130,6 @@ export default {
     // restoreMocks: false,
 
     // The root directory that Jest should scan for tests and modules within
-    
 
     // A list of paths to directories that Jest should use to search for files in
     // roots: [
@@ -167,7 +152,6 @@ export default {
     // snapshotSerializers: [],
 
     // The test environment that will be used for testing
-    
 
     // Options that will be passed to the testEnvironment
     // testEnvironmentOptions: {},
@@ -176,7 +160,6 @@ export default {
     // testLocationInResults: false,
 
     // The glob patterns Jest uses to detect test files
-
 
     // An array of regexp pattern strings that are matched against all test paths, matched tests are skipped
     // testPathIgnorePatterns: [

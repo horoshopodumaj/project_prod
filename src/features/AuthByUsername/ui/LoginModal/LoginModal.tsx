@@ -7,22 +7,22 @@ import { LoginFormAsync } from '../LoginForm/LoginForm.async';
 interface LoginModalProps {
     className?: string;
     isOpen: boolean;
-    onClose: ()=> void;
+    onClose: () => void;
 }
 
 export const LoginModal: React.FC<LoginModalProps> = (props) => {
     const { className, isOpen, onClose } = props;
 
     return (
-        <Modal 
+        <Modal
             className={classNames('', {}, [className])}
             isOpen={isOpen}
             onClose={onClose}
             lazy
         >
-            <Suspense fallback={<Loader/>}>
-                <LoginFormAsync onSuccess={onClose}/>
+            <Suspense fallback={<Loader />}>
+                <LoginFormAsync onSuccess={onClose} />
             </Suspense>
         </Modal>
     );
-}
+};

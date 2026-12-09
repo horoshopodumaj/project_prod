@@ -1,4 +1,4 @@
-import { UserRole } from "../const/const";
+import { UserRole } from '../const/const';
 
 export interface User {
     id: string;
@@ -6,7 +6,6 @@ export interface User {
     avatar?: string;
     roles?: UserRole[];
 }
-
 
 export interface UserSchema {
     authData?: User;

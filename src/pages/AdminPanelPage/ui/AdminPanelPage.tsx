@@ -10,11 +10,13 @@ const AdminPanelPage: React.FC<AdminPanelPageProps> = (props) => {
     const { t } = useTranslation('admin');
 
     return (
-        <Page data-testid='AdminPanelPage' className={classNames('', {}, [className])}>
-            {t("Админ панель")}
+        <Page
+            data-testid="AdminPanelPage"
+            className={classNames('', {}, [className])}
+        >
+            {t('Админ панель')}
         </Page>
     );
-}
-
+};
 
 export default AdminPanelPage;

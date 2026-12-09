@@ -3,15 +3,16 @@ import cls from './Overlay.module.scss';
 
 interface OverlayProps {
     className?: string;
-    onClick?: ()=> void;
+    onClick?: () => void;
 }
 
 export const Overlay: React.FC<OverlayProps> = (props) => {
     const { className, onClick } = props;
 
     return (
-        <div className={classNames(cls.overlay, {}, [className]) } onClick={onClick}>
-            
-        </div>
+        <div
+            className={classNames(cls.overlay, {}, [className])}
+            onClick={onClick}
+        ></div>
     );
-}
+};

@@ -11,10 +11,13 @@ const ForbiddenPage: React.FC<ForbiddenPageProps> = (props) => {
     const { t } = useTranslation();
 
     return (
-        <Page data-testid='ForbiddenPage' className={classNames('', {}, [className])}>
-            {t("У вас нет доступа к этой странице")}
+        <Page
+            data-testid="ForbiddenPage"
+            className={classNames('', {}, [className])}
+        >
+            {t('У вас нет доступа к этой странице')}
         </Page>
     );
-}
+};
 
-export default ForbiddenPage
+export default ForbiddenPage;

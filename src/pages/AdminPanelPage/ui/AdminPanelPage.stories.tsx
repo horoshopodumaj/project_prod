@@ -14,11 +14,13 @@ export default {
     },
 } as ComponentMeta<typeof AdminPanelPage>;
 
-const Template: ComponentStory<typeof AdminPanelPage> = () => <AdminPanelPage />;
+const Template: ComponentStory<typeof AdminPanelPage> = () => (
+    <AdminPanelPage />
+);
 
 export const Light = Template.bind({});
 Light.args = {};
-Light.decorators = [StoreDecorators({})]
+Light.decorators = [StoreDecorators({})];
 
 export const Dark = Template.bind({});
 Dark.args = {};

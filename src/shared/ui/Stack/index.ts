@@ -1,5 +1,4 @@
-import { VStack } from "./VStack/VStack";
-import { HStack } from "./HStack/HStack";
+import { VStack } from './VStack/VStack';
+import { HStack } from './HStack/HStack';
 
-
-export { VStack, HStack }
+export { VStack, HStack };

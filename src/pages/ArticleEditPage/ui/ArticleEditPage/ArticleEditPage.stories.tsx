@@ -14,7 +14,9 @@ export default {
     },
 } as ComponentMeta<typeof ArticleEditPage>;
 
-const Template: ComponentStory<typeof ArticleEditPage> = () => <ArticleEditPage />;
+const Template: ComponentStory<typeof ArticleEditPage> = () => (
+    <ArticleEditPage />
+);
 
 export const Light = Template.bind({});
 Light.args = {};
@@ -22,6 +24,4 @@ Light.decorators = [StoreDecorators({})];
 
 export const Dark = Template.bind({});
 Dark.args = {};
-Dark.decorators = [ThemeDecorator(Theme.DARK),
-    StoreDecorators({})
-];
+Dark.decorators = [ThemeDecorator(Theme.DARK), StoreDecorators({})];

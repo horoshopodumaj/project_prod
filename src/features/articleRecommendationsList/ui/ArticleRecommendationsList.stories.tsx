@@ -1,10 +1,10 @@
 import React from 'react';
 import { ComponentStory, ComponentMeta } from '@storybook/react';
-import { ArticleRecommendationsList }  from './ArticleRecommendationsList';
+import { ArticleRecommendationsList } from './ArticleRecommendationsList';
 import { StoreDecorators } from '@/shared/config/storybook/StoreDecorator/StoreDecorators';
 import withMock from 'storybook-addon-mock';
 import { Article, ArticleType, ArticleBlockType } from '@/entities/Article';
-import Icon from '@/shared/assets/icons/js.png'
+import Icon from '@/shared/assets/icons/js.png';
 
 const article: Article = {
     id: '1',
@@ -46,21 +46,22 @@ const article: Article = {
     ],
 };
 
-
 export default {
     title: 'features/ArticleRecommendationsList',
     component: ArticleRecommendationsList,
     argTypes: {
         backgroundColor: { control: 'color' },
     },
-    decorators: [withMock]
+    decorators: [withMock],
 } as ComponentMeta<typeof ArticleRecommendationsList>;
 
-const Template: ComponentStory<typeof ArticleRecommendationsList> = (args) => <ArticleRecommendationsList {...args} />;
+const Template: ComponentStory<typeof ArticleRecommendationsList> = (args) => (
+    <ArticleRecommendationsList {...args} />
+);
 
 export const Primary = Template.bind({});
 Primary.args = {};
-Primary.decorators = [StoreDecorators({}) ]
+Primary.decorators = [StoreDecorators({})];
 Primary.parameters = {
     mockData: [
         {
@@ -68,11 +69,10 @@ Primary.parameters = {
             method: 'GET',
             status: 200,
             response: [
-                {...article, id: 1},
-                {...article, id: 2},
-                {...article, id: 3},
+                { ...article, id: 1 },
+                { ...article, id: 2 },
+                { ...article, id: 3 },
             ],
         },
     ],
 };
-

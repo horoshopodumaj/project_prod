@@ -12,7 +12,7 @@ export interface DropdownItem {
     content?: ReactNode;
     onClick?: () => void;
     href?: string;
-    id : number;
+    id: number;
 }
 
 interface DropdownProps {
@@ -23,25 +23,29 @@ interface DropdownProps {
 }
 
 export function Dropdown(props: DropdownProps) {
-    const {
-        className, trigger, items, direction = 'bottom right',
-    } = props;
+    const { className, trigger, items, direction = 'bottom right' } = props;
 
     const menuClasses = [mapDirectionClass[direction]];
 
     return (
-        <Menu as="div" className={classNames(cls.dropdown, {}, [className, popupCls.popup])}>
-            <Menu.Button className={popupCls.trigger}>
-                {trigger}
-            </Menu.Button>
+        <Menu
+            as="div"
+            className={classNames(cls.dropdown, {}, [
+                className,
+                popupCls.popup,
+            ])}
+        >
+            <Menu.Button className={popupCls.trigger}>{trigger}</Menu.Button>
             <Menu.Items className={classNames(cls.menu, {}, menuClasses)}>
                 {items.map((item) => {
-                    const content = ({ active }: {active: boolean}) => (
+                    const content = ({ active }: { active: boolean }) => (
                         <button
                             type="button"
                             disabled={item.disabled}
                             onClick={item.onClick}
-                            className={classNames(cls.item, { [cls.active]: active })}
+                            className={classNames(cls.item, {
+                                [cls.active]: active,
+                            })}
                         >
                             {item.content}
                         </button>
@@ -70,7 +74,6 @@ export function Dropdown(props: DropdownProps) {
                         </Menu.Item>
                     );
                 })}
-
             </Menu.Items>
         </Menu>
     );

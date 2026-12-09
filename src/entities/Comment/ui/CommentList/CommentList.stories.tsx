@@ -1,8 +1,7 @@
 import React from 'react';
 import { ComponentStory, ComponentMeta } from '@storybook/react';
-import CommentList  from './CommentList';
+import CommentList from './CommentList';
 import { StoreDecorators } from '@/shared/config/storybook/StoreDecorator/StoreDecorators';
-
 
 export default {
     title: 'entities/Comment/CommentList',
@@ -12,56 +11,57 @@ export default {
     },
 } as ComponentMeta<typeof CommentList>;
 
-const Template: ComponentStory<typeof CommentList> = (args) => <CommentList {...args} />;
+const Template: ComponentStory<typeof CommentList> = (args) => (
+    <CommentList {...args} />
+);
 
 export const Primary = Template.bind({});
 Primary.args = {
     comments: [
         {
-            "id": "1",
-            "text": "some comment",
-            "articleId": "1",
-            "user": {
+            id: '1',
+            text: 'some comment',
+            articleId: '1',
+            user: {
                 id: '1',
-                username: 'Test'
-            }
+                username: 'Test',
+            },
         },
         {
-            "id": "2",
-            "text": "some comment 2",
-            "articleId": "1",
-            "user": {
+            id: '2',
+            text: 'some comment 2',
+            articleId: '1',
+            user: {
                 id: '1',
-                username: 'Test'
-            }
+                username: 'Test',
+            },
         },
-    ]
+    ],
 };
-Primary.decorators = [StoreDecorators({}) ]
+Primary.decorators = [StoreDecorators({})];
 
 export const Loading = Template.bind({});
 Loading.args = {
     comments: [
         {
-            "id": "1",
-            "text": "some comment",
-            "articleId": "1",
-            "user": {
+            id: '1',
+            text: 'some comment',
+            articleId: '1',
+            user: {
                 id: '1',
-                username: 'Test'
-            }
+                username: 'Test',
+            },
         },
         {
-            "id": "2",
-            "text": "some comment 2",
-            "articleId": "1",
-            "user": {
+            id: '2',
+            text: 'some comment 2',
+            articleId: '1',
+            user: {
                 id: '1',
-                username: 'Test'
-            }
+                username: 'Test',
+            },
         },
     ],
-    isLoading: true
+    isLoading: true,
 };
-Loading.decorators = [StoreDecorators({}) ]
-
+Loading.decorators = [StoreDecorators({})];

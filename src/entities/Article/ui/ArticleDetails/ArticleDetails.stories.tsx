@@ -1,11 +1,10 @@
 import React from 'react';
 import { ComponentMeta, ComponentStory } from '@storybook/react';
-import { ArticleBlockType, ArticleType, } from '../../model/const/const';
+import { ArticleBlockType, ArticleType } from '../../model/const/const';
 import { Article } from '../../model/types/article';
-import  ArticleDetails  from './ArticleDetails';
+import ArticleDetails from './ArticleDetails';
 import { StoreDecorators } from '@/shared/config/storybook/StoreDecorator/StoreDecorators';
-import Icon from '@/shared/assets/icons/js.png'
-
+import Icon from '@/shared/assets/icons/js.png';
 
 export default {
     title: 'entities/ArticleDetails',
@@ -15,7 +14,9 @@ export default {
     },
 } as ComponentMeta<typeof ArticleDetails>;
 
-const Template: ComponentStory<typeof ArticleDetails> = (args) => <ArticleDetails {...args} />;
+const Template: ComponentStory<typeof ArticleDetails> = (args) => (
+    <ArticleDetails {...args} />
+);
 
 const article: Article = {
     id: '1',
@@ -23,9 +24,9 @@ const article: Article = {
     subtitle: 'Что нового в JS за 2022 год?',
     img: Icon,
     views: 1022,
-    "user": {
-        "id": '1',
-        "username": 'wdffg',
+    user: {
+        id: '1',
+        username: 'wdffg',
     },
     createdAt: '26.02.2022',
     type: [ArticleType.IT],
@@ -59,24 +60,30 @@ const article: Article = {
 
 export const Normal = Template.bind({});
 Normal.args = {};
-Normal.decorators = [StoreDecorators({
-    articleDetails: {
-        data: article,
-    },
-})];
+Normal.decorators = [
+    StoreDecorators({
+        articleDetails: {
+            data: article,
+        },
+    }),
+];
 
 export const Loading = Template.bind({});
 Loading.args = {};
-Loading.decorators = [StoreDecorators({
-    articleDetails: {
-        isLoading: true,
-    },
-})];
+Loading.decorators = [
+    StoreDecorators({
+        articleDetails: {
+            isLoading: true,
+        },
+    }),
+];
 
 export const Error = Template.bind({});
 Error.args = {};
-Error.decorators = [StoreDecorators({
-    articleDetails: {
-        error: 'error',
-    },
-})];
+Error.decorators = [
+    StoreDecorators({
+        articleDetails: {
+            error: 'error',
+        },
+    }),
+];

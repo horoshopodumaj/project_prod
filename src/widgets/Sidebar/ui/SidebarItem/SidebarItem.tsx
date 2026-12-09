@@ -1,6 +1,6 @@
 import cls from './SidebarItem.module.scss';
 import { AppLink, classNames } from '@/shared';
-import { SidebarItemType } from "../../model/types/sidebar";
+import { SidebarItemType } from '../../model/types/sidebar';
 import { AppLinkTheme } from '@/shared/ui/AppLink';
 import { useTranslation } from 'react-i18next';
 import { memo } from 'react';
@@ -17,23 +17,21 @@ const SidebarItem: React.FC<SidebarItemProps> = memo((props) => {
     const { t } = useTranslation();
     const isAuth = useSelector(getUserAuthData);
 
-    if(item.authOnly && !isAuth) {
-        return null
+    if (item.authOnly && !isAuth) {
+        return null;
     }
 
     return (
         <AppLink
-            to={item.path} 
+            to={item.path}
             theme={AppLinkTheme.SECONDARY}
-            className={classNames(cls.link, {[cls.collapsed]: collapsed}, []) }
+            className={classNames(cls.link, { [cls.collapsed]: collapsed }, [])}
         >
-            <item.Icon className={cls.icon}/>
+            <item.Icon className={cls.icon} />
             <span className={cls.item}>{t(item.text)}</span>
-                    
         </AppLink>
     );
-})
+});
 
-
-SidebarItem.displayName = 'SidebarItem'; 
+SidebarItem.displayName = 'SidebarItem';
 export default SidebarItem;

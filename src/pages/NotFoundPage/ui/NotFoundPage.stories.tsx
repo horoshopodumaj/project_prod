@@ -2,7 +2,6 @@ import React from 'react';
 import { ComponentStory, ComponentMeta } from '@storybook/react';
 import { ThemeDecorator } from '@/shared/config/storybook/ThemeDecorator/ThemeDecorator';
 
-
 import NotFoundPage from './NotFoundPage';
 import { StoreDecorators } from '@/shared/config/storybook/StoreDecorator/StoreDecorators';
 import { Theme } from '@/shared/const/theme';
@@ -19,7 +18,7 @@ const Template: ComponentStory<typeof NotFoundPage> = () => <NotFoundPage />;
 
 export const Light = Template.bind({});
 Light.args = {};
-Light.decorators = [StoreDecorators({})]
+Light.decorators = [StoreDecorators({})];
 
 export const Dark = Template.bind({});
 Dark.args = {};

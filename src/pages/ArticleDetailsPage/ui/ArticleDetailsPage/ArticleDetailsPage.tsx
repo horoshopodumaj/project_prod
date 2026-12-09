@@ -3,10 +3,12 @@ import cls from './ArticleDetailsPage.module.scss';
 import { memo } from 'react';
 import { ArticleDetails } from '@/entities/Article';
 import { useParams } from 'react-router-dom';
-import {  VStack } from '@/shared';
+import { VStack } from '@/shared';
 
-import { DymanicModuleLoader, ReducersList } from 
-    '@/shared/lib/components/DymanicModuleLoader/DymanicModuleLoader';
+import {
+    DymanicModuleLoader,
+    ReducersList,
+} from '@/shared/lib/components/DymanicModuleLoader/DymanicModuleLoader';
 
 import { Page } from '@/widgets/Page';
 import { articlesDetailsReducer } from '../../model/slices';
@@ -20,27 +22,29 @@ interface ArticleDetailsPageProps {
 }
 
 const reducers: ReducersList = {
-    articleDetailsPage: articlesDetailsReducer
-}
+    articleDetailsPage: articlesDetailsReducer,
+};
 
 const ArticleDetailsPage: React.FC<ArticleDetailsPageProps> = (props) => {
     const { className } = props;
 
-    const { id } = useParams<{id: string}>();
+    const { id } = useParams<{ id: string }>();
 
     return (
         <DymanicModuleLoader reducers={reducers}>
-            <Page className={classNames(cls.articleDetailsPage, {}, [className])}>
-                <VStack gap='16' max>
-                    <ArticleDetailsPageHeader/>
-                    <ArticleDetails id={id}/>
-                    <ArticleRating articleId={id}/>
-                    <ArticleRecommendationsList/>
-                    <ArticleDetailsComments id={id}/>
+            <Page
+                className={classNames(cls.articleDetailsPage, {}, [className])}
+            >
+                <VStack gap="16" max>
+                    <ArticleDetailsPageHeader />
+                    <ArticleDetails id={id} />
+                    <ArticleRating articleId={id} />
+                    <ArticleRecommendationsList />
+                    <ArticleDetailsComments id={id} />
                 </VStack>
             </Page>
         </DymanicModuleLoader>
     );
-}
+};
 
-export default memo(ArticleDetailsPage)
+export default memo(ArticleDetailsPage);

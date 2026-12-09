@@ -1,5 +1,5 @@
-import { Listbox as HListbox } from '@headlessui/react'
-import { Fragment, ReactNode } from 'react'
+import { Listbox as HListbox } from '@headlessui/react';
+import { Fragment, ReactNode } from 'react';
 import cls from './ListBox.module.scss';
 
 import Button from '../../../Button/Button';
@@ -7,7 +7,7 @@ import { HStack } from '../../../Stack/HStack/HStack';
 import { DropdownDirection } from '../../../../types/ui';
 import { classNames } from '../../../../lib/classNames/classNames';
 import { mapDirectionClass } from '../../styles/consts';
-import popupCls from '../../styles/popups.module.scss'
+import popupCls from '../../styles/popups.module.scss';
 
 export interface ListBoxItem {
     value: string;
@@ -20,63 +20,59 @@ interface ListBoxProps {
     items?: ListBoxItem[];
     value?: string;
     defaultValue?: string;
-    onChange: (value: string)=> void;
+    onChange: (value: string) => void;
     readonly?: boolean;
     direction?: DropdownDirection;
-    label?: string
+    label?: string;
 }
 
-export function ListBox(props: ListBoxProps)  {
-    const { 
-        className, 
+export function ListBox(props: ListBoxProps) {
+    const {
+        className,
         items,
         value,
         defaultValue,
         onChange,
         readonly,
         direction = 'bottom left',
-        label
+        label,
     } = props;
 
-    const optionsClasses = [mapDirectionClass[direction]]
+    const optionsClasses = [mapDirectionClass[direction]];
 
     return (
-        <HStack gap='4'>
+        <HStack gap="4">
             {label && <span className={cls.label}>{label + '>'}</span>}
-        
-            <HListbox 
+
+            <HListbox
                 as={'div'}
                 className={classNames(popupCls.popup, {}, [className])}
-                value={value} 
+                value={value}
                 onChange={onChange}
                 disabled={readonly}
-            >   
-                <HListbox.Button 
-                    className={cls.trigger}
-                >   
-                    <Button disabled={readonly}>
-                        {value ?? defaultValue}
-                    </Button>
+            >
+                <HListbox.Button className={cls.trigger}>
+                    <Button disabled={readonly}>{value ?? defaultValue}</Button>
                 </HListbox.Button>
-                <HListbox.Options 
+                <HListbox.Options
                     className={classNames(cls.options, {}, optionsClasses)}
                 >
                     {items?.map((item) => (
-                        <HListbox.Option 
-                            key={item.value} 
-                            value={item.value} 
+                        <HListbox.Option
+                            key={item.value}
+                            value={item.value}
                             as={Fragment}
                             disabled={item.disabled}
                         >
                             {({ active, selected }) => (
                                 <li
                                     className={classNames(
-                                        cls.item, 
+                                        cls.item,
                                         {
                                             [cls.active]: active,
                                             [cls.disabled]: item.disabled,
-                                        }, 
-                                        [className]
+                                        },
+                                        [className],
                                     )}
                                 >
                                     {selected && '!!!'}
@@ -88,5 +84,5 @@ export function ListBox(props: ListBoxProps)  {
                 </HListbox.Options>
             </HListbox>
         </HStack>
-    )
+    );
 }

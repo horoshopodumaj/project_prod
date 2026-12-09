@@ -18,26 +18,31 @@ interface TabsProps {
 export const Tabs: React.FC<TabsProps> = (props) => {
     const { className, tabs, value, onTabClick } = props;
 
-    const clickHandler = useCallback((tab: TabItem)=> {
-        return ()=> {
-            onTabClick(tab)
-        }
-    }, [onTabClick])
+    const clickHandler = useCallback(
+        (tab: TabItem) => {
+            return () => {
+                onTabClick(tab);
+            };
+        },
+        [onTabClick],
+    );
 
     return (
         <div className={classNames(cls.tabs, {}, [className])}>
-            {
-                tabs.map((tab)=> (
-                    <Card 
-                        className={cls.tab} 
-                        key={tab.value}
-                        theme={tab.value === value ? CardTheme.NORMAL : CardTheme.OUTLINED}
-                        onClick={clickHandler(tab)}
-                    >
-                        {tab.content}
-                    </Card>
-                ))
-            }
+            {tabs.map((tab) => (
+                <Card
+                    className={cls.tab}
+                    key={tab.value}
+                    theme={
+                        tab.value === value
+                            ? CardTheme.NORMAL
+                            : CardTheme.OUTLINED
+                    }
+                    onClick={clickHandler(tab)}
+                >
+                    {tab.content}
+                </Card>
+            ))}
         </div>
     );
-}
+};

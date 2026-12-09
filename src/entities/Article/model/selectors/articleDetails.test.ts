@@ -1,58 +1,64 @@
-import { StateSchema } from "@/app/providers/StoreProvider";
-import { getArticleDetailsData, getArticleDetailsError, getArticleDetailsIsLoading } from "./articleDetails";
+import { StateSchema } from '@/app/providers/StoreProvider';
+import {
+    getArticleDetailsData,
+    getArticleDetailsError,
+    getArticleDetailsIsLoading,
+} from './articleDetails';
 
-describe('articleDetails test', ()=> {
-    test('should return getArticleDetailsData', ()=> {
-        const article =  {
+describe('articleDetails test', () => {
+    test('should return getArticleDetailsData', () => {
+        const article = {
             id: '1',
-            title: 'title'
+            title: 'title',
         };
 
         const state: DeepPartial<StateSchema> = {
             articleDetails: {
-                data: article
-            }
+                data: article,
+            },
         };
 
         expect(getArticleDetailsData(state as StateSchema)).toEqual(article);
-    })
-    test('should return empty getArticleDetailsData', ()=> {
+    });
+    test('should return empty getArticleDetailsData', () => {
         const state: DeepPartial<StateSchema> = {
-            articleDetails: {}
+            articleDetails: {},
         };
 
         expect(getArticleDetailsData(state as StateSchema)).toEqual(undefined);
-    })
-    test('should return getArticleDetailsIsLoading', ()=> {
+    });
+    test('should return getArticleDetailsIsLoading', () => {
         const state: DeepPartial<StateSchema> = {
             articleDetails: {
-                isLoading: true
-            }
+                isLoading: true,
+            },
         };
 
         expect(getArticleDetailsIsLoading(state as StateSchema)).toEqual(true);
-    })
-    test('should return empty getArticleDetailsIsLoading', ()=> {
+    });
+    test('should return empty getArticleDetailsIsLoading', () => {
         const state: DeepPartial<StateSchema> = {
-            articleDetails: {}
+            articleDetails: {},
         };
 
-        expect(getArticleDetailsIsLoading(state as StateSchema)).toEqual(undefined);
-    })
-    test('should return getArticleDetailsError', ()=> {
+        expect(getArticleDetailsIsLoading(state as StateSchema)).toEqual(
+            undefined,
+        );
+    });
+    test('should return getArticleDetailsError', () => {
         const state: DeepPartial<StateSchema> = {
             articleDetails: {
-                error: 'error'
-            }
+                error: 'error',
+            },
         };
 
         expect(getArticleDetailsError(state as StateSchema)).toEqual('error');
-    })
-    test('should return empty getArticleDetailsError', ()=> {
+    });
+    test('should return empty getArticleDetailsError', () => {
         const state: DeepPartial<StateSchema> = {
-            articleDetails: {}
+            articleDetails: {},
         };
 
         expect(getArticleDetailsError(state as StateSchema)).toEqual(undefined);
-    })
-})
+    });
+});

@@ -1,44 +1,47 @@
-import { ImgHTMLAttributes, ReactElement, useLayoutEffect, useState } from "react";
+import {
+    ImgHTMLAttributes,
+    ReactElement,
+    useLayoutEffect,
+    useState,
+} from 'react';
 
 interface AppImageProps extends ImgHTMLAttributes<HTMLImageElement> {
     className?: string;
     fallback?: ReactElement;
     errorFallback?: ReactElement;
-
 }
 
 export const AppImage: React.FC<AppImageProps> = (props) => {
-    const { className, 
-        alt='image', 
-        src, 
-        fallback, 
+    const {
+        className,
+        alt = 'image',
+        src,
+        fallback,
         errorFallback,
         ...restProps
     } = props;
-    const [ isLoading, setIsLoading] = useState(true)
-    const [ hasError, setHasError] = useState(false);
+    const [isLoading, setIsLoading] = useState(true);
+    const [hasError, setHasError] = useState(false);
 
-    useLayoutEffect(()=> {
+    useLayoutEffect(() => {
         const img = new Image();
         img.src = src ?? '';
         img.onload = () => {
-            setIsLoading(false)
-        }
+            setIsLoading(false);
+        };
         img.onerror = () => {
             setIsLoading(false);
-            setHasError(true)
-        }
-    }, [src])
+            setHasError(true);
+        };
+    }, [src]);
 
-    if(isLoading && fallback) {
+    if (isLoading && fallback) {
         return fallback;
     }
 
-    if(hasError && errorFallback) {
+    if (hasError && errorFallback) {
         return errorFallback;
     }
-
-    return (
-        <img src={src} alt={alt} {...restProps} className={className}/>
-    );
-}
+    //eslint-disable-next-line
+    return <img src={src} alt={alt} {...restProps} className={className} />;
+};

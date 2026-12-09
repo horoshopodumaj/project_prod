@@ -1,3 +1,3 @@
-import { articlesPageReducer } from "./model/slices/articlesPageSlice";
+import { articlesPageReducer } from './model/slices/articlesPageSlice';
 
-export { articlesPageReducer }
+export { articlesPageReducer };

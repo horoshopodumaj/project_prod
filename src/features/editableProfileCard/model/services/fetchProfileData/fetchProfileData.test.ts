@@ -1,9 +1,9 @@
-import { fetchProfileData } from "./fetchProfileData";
-import { TestAsyncThunk } from "@/shared/lib/tests/TestAsyncThunk/TestAsyncThunk";
-import { Country } from "@/entities/Country";
-import { Currency } from "@/entities/Currency";
+import { fetchProfileData } from './fetchProfileData';
+import { TestAsyncThunk } from '@/shared/lib/tests/TestAsyncThunk/TestAsyncThunk';
+import { Country } from '@/entities/Country';
+import { Currency } from '@/entities/Currency';
 
-const data =  {
+const data = {
     username: 'admin',
     age: 22,
     country: Country.Armenia,
@@ -11,27 +11,26 @@ const data =  {
     first: 'name',
     city: 'Erevan',
     currency: Currency.RUB,
-    avatar: '/'
+    avatar: '/',
 };
 
-describe('fetchProfileData test', ()=> {
-    test('sussess', async ()=> {
+describe('fetchProfileData test', () => {
+    test('sussess', async () => {
         const thunk = new TestAsyncThunk(fetchProfileData);
-        thunk.api.get.mockReturnValue(Promise.resolve({data: data}));
-        const result = await thunk.callThunk('1')
+        thunk.api.get.mockReturnValue(Promise.resolve({ data: data }));
+        const result = await thunk.callThunk('1');
 
         expect(thunk.api.get).toHaveBeenCalled();
         expect(result.meta.requestStatus).toBe('fulfilled');
         expect(result.payload).toEqual(data);
-    })
+    });
 
-    test('error', async ()=> {
+    test('error', async () => {
         const thunk = new TestAsyncThunk(fetchProfileData);
-        thunk.api.get.mockReturnValue(Promise.resolve({status: 403}));
+        thunk.api.get.mockReturnValue(Promise.resolve({ status: 403 }));
 
         const result = await thunk.callThunk('1');
 
         expect(result.meta.requestStatus).toBe('rejected');
-    })
-
-})
+    });
+});

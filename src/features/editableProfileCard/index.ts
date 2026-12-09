@@ -1,8 +1,4 @@
-import { EditableProfileCard } from './ui/EditableProfileCard/EditableProfileCard'
-import { ProfileSchema } from './model/types/editableProfileCardSchema'
+import { EditableProfileCard } from './ui/EditableProfileCard/EditableProfileCard';
+import { ProfileSchema } from './model/types/editableProfileCardSchema';
 
-
-export { 
-    EditableProfileCard,
-    type ProfileSchema,
-}
+export { EditableProfileCard, type ProfileSchema };

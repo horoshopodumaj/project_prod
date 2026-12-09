@@ -6,7 +6,7 @@ import { Text } from '@/shared';
 
 interface NotificationItemProps {
     className?: string;
-    item: Notification
+    item: Notification;
 }
 
 export const NotificationItem: React.FC<NotificationItemProps> = (props) => {
@@ -14,20 +14,25 @@ export const NotificationItem: React.FC<NotificationItemProps> = (props) => {
 
     const content = (
         <Card
-            theme={CardTheme.OUTLINED} 
-            className={classNames(cls.notificationItem, {}, [className])}>
-            <Text title={item.title} text={item.description}/>
+            theme={CardTheme.OUTLINED}
+            className={classNames(cls.notificationItem, {}, [className])}
+        >
+            <Text title={item.title} text={item.description} />
         </Card>
-    )
+    );
 
-    if(item?.href) {
+    if (item?.href) {
         return (
-            <a className={cls.link} target='_blank' rel="noreferrer" href={item.href}>
+            <a
+                className={cls.link}
+                target="_blank"
+                rel="noreferrer"
+                href={item.href}
+            >
                 {content}
             </a>
-        )
+        );
     }
 
-    return  content
-    ;
-}
+    return content;
+};

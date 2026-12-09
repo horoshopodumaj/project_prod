@@ -10,6 +10,7 @@ module.exports = {
         "plugin:react/recommended",
         "plugin:@typescript-eslint/recommended",
         "plugin:i18next/recommended",
+        "prettier"
     ],
     parser: '@typescript-eslint/parser',
     parserOptions: {
@@ -28,9 +29,9 @@ module.exports = {
         "unused-imports",
     ],
     rules: {
-        "react/jsx-indent": [2, 4],
-        "react/jsx-indent-props": [2, 4],
-        "indent": [2, 4],
+        // "react/jsx-indent": [2, 4],
+        // "react/jsx-indent-props": [2, 4],
+        //"indent": [2, 4],
         "react/jsx-filename-extension": [
             2,
             { "extensions": [".js", ".jsx", ".tsx"] }
@@ -63,7 +64,11 @@ module.exports = {
                 'border'
             ]
         }],
-        'max-len': ['error', { ignoreComments: true, code: 100 }],
+        'max-len': ['error', { 
+            ignoreComments: true, 
+            code: 100, 
+            ignorePattern: '^import\\s.+\\sfrom\\s.+;$'
+        }],
         'linebreak-style': 0,
         "react-hooks/rules-of-hooks": "error", 
         "react-hooks/exhaustive-deps": "error" ,
@@ -84,6 +89,7 @@ module.exports = {
             },
         ],
         'unused-imports/no-unused-imports': 'error',
+        'react/jsx-max-props-per-line': ['error', { maximum: 3}]
     },
     root: true,
     globals: {

@@ -1,16 +1,18 @@
-import React, { ErrorInfo, ReactNode, Suspense } from "react";
-import { PageError } from "@/widgets/PageError";
+import React, { ErrorInfo, ReactNode, Suspense } from 'react';
+import { PageError } from '@/widgets/PageError';
 
 interface IErrorBoundaryProps {
-    children: ReactNode
+    children: ReactNode;
 }
 
 interface IErrorBoundaryState {
-    hasError: boolean
+    hasError: boolean;
 }
 
-class ErrorBoundary 
-    extends React.Component<IErrorBoundaryProps, IErrorBoundaryState> {
+class ErrorBoundary extends React.Component<
+    IErrorBoundaryProps,
+    IErrorBoundaryState
+> {
     constructor(props: IErrorBoundaryProps) {
         super(props);
         this.state = { hasError: false };
@@ -27,14 +29,18 @@ class ErrorBoundary
     }
 
     render() {
-        const {hasError} = this.state
-        const {children} = this.props
+        const { hasError } = this.state;
+        const { children } = this.props;
         if (hasError) {
-            return <Suspense fallback=''><PageError/></Suspense>
+            return (
+                <Suspense fallback="">
+                    <PageError />
+                </Suspense>
+            );
         }
 
-        return children 
+        return children;
     }
 }
 
-export default ErrorBoundary
+export default ErrorBoundary;

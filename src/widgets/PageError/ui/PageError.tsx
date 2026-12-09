@@ -12,16 +12,14 @@ export const PageError: React.FC<PageErrorProps> = (props) => {
 
     const { t } = useTranslation();
 
-    const reloadPage= ()=> {
-        location.reload()
-    }
+    const reloadPage = () => {
+        location.reload();
+    };
 
     return (
         <div className={classNames(cls.pageError, {}, [className])}>
             <p>{t('Произошла непредвиденная ошибка')}</p>
-            <Button onClick={reloadPage}>
-                {t('Обновить')}
-            </Button>
+            <Button onClick={reloadPage}>{t('Обновить')}</Button>
         </div>
     );
-}
+};

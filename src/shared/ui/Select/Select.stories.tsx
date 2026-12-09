@@ -10,8 +10,8 @@ export default {
         backgroundColor: { control: 'color' },
     },
     args: {
-        to: '/'
-    }
+        to: '/',
+    },
 } as ComponentMeta<typeof Select>;
 
 const Template: ComponentStory<typeof Select> = (args) => <Select {...args} />;
@@ -22,18 +22,17 @@ Primary.args = {
     options: [
         {
             value: '123',
-            content: '123'
+            content: '123',
         },
         {
             value: '132',
-            content: '132'
+            content: '132',
         },
         {
             value: '231',
-            content: '231'
+            content: '231',
         },
-    ]
-
+    ],
 };
 
 export const Small = Template.bind({});
@@ -42,16 +41,15 @@ Small.args = {
     options: [
         {
             value: '123',
-            content: '123'
+            content: '123',
         },
         {
             value: '132',
-            content: '132'
+            content: '132',
         },
         {
             value: '231',
-            content: '231'
+            content: '231',
         },
-    ]
+    ],
 };
-

@@ -1,9 +1,7 @@
-
-export const addComment = (text: string)=> {
-    cy.getByTestId('AddCommentForm.Input').clear().type(text)
-    cy.getByTestId('AddCommentForm.Button').click()
-}
-
+export const addComment = (text: string) => {
+    cy.getByTestId('AddCommentForm.Input').clear().type(text);
+    cy.getByTestId('AddCommentForm.Button').click();
+};
 
 declare global {
     // eslint-disable-next-line @typescript-eslint/no-namespace

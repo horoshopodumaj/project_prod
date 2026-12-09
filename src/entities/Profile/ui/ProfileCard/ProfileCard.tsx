@@ -1,6 +1,6 @@
 import { classNames, Mods } from '@/shared/lib/classNames/classNames';
 import cls from './ProfileCard.module.scss';
-import {  HStack, Text, VStack } from '@/shared';
+import { HStack, Text, VStack } from '@/shared';
 import { useTranslation } from 'react-i18next';
 import { Input } from '@/shared/ui/Input';
 import { Profile } from '../../model/types/profile';
@@ -16,22 +16,21 @@ interface ProfileCardProps {
     isLoading?: boolean;
     error?: string;
     readonly?: boolean;
-    onChangeFirstname?: (value?: string)=> void;
-    onChangeLastname?: (value?: string)=> void;
-    onChangeAge?: (value?: string)=> void;
-    onChangeCity?: (value?: string)=> void;
-    onChangeUsername?: (value?: string)=> void;
-    onChangeAvatar?: (value?: string)=> void;
-    onChangeCurrency?: (value: Currency)=> void;
-    onChangeCountry?: (value: Country)=> void;
+    onChangeFirstname?: (value?: string) => void;
+    onChangeLastname?: (value?: string) => void;
+    onChangeAge?: (value?: string) => void;
+    onChangeCity?: (value?: string) => void;
+    onChangeUsername?: (value?: string) => void;
+    onChangeAvatar?: (value?: string) => void;
+    onChangeCurrency?: (value: Currency) => void;
+    onChangeCountry?: (value: Country) => void;
 }
 
-
-
 export const ProfileCard: React.FC<ProfileCardProps> = (props) => {
-    const { className, 
-        data, 
-        isLoading, 
+    const {
+        className,
+        data,
+        isLoading,
         error,
         readonly,
         onChangeFirstname,
@@ -41,43 +40,57 @@ export const ProfileCard: React.FC<ProfileCardProps> = (props) => {
         onChangeAvatar,
         onChangeUsername,
         onChangeCurrency,
-        onChangeCountry
+        onChangeCountry,
     } = props;
-    const {t} = useTranslation('profile');
+    const { t } = useTranslation('profile');
 
-    if(isLoading) {
+    if (isLoading) {
         return (
-            <HStack justify='center' 
+            <HStack
+                justify="center"
                 max
-                className={classNames(cls.profileCard, {}, [className, cls.loading])}>
-                <Loader/>
+                className={classNames(cls.profileCard, {}, [
+                    className,
+                    cls.loading,
+                ])}
+            >
+                <Loader />
             </HStack>
-        )
+        );
     }
 
-    if(error) {
+    if (error) {
         return (
-            <HStack 
-                justify='center' 
+            <HStack
+                justify="center"
                 max
-                className={classNames(cls.profileCard, {}, [className, cls.error])}>
-                <Text theme={TextTheme.ERROR}
+                className={classNames(cls.profileCard, {}, [
+                    className,
+                    cls.error,
+                ])}
+            >
+                <Text
+                    theme={TextTheme.ERROR}
                     title={t('Произошла непредвиденная ошибка')}
                     text={t('Попробуйте обновить страницу')}
                     align={TextAlign.CENTER}
                 />
             </HStack>
-        )
+        );
     }
 
     const mods: Mods = {
-        [cls.editing]: !readonly
-    }
+        [cls.editing]: !readonly,
+    };
 
     return (
-        <VStack gap='8' max className={classNames(cls.profileCard, mods, [className])}>
+        <VStack
+            gap="8"
+            max
+            className={classNames(cls.profileCard, mods, [className])}
+        >
             {data?.avatar && (
-                <HStack justify='center' max> 
+                <HStack justify="center" max>
                     <Avatar src={data?.avatar} />
                 </HStack>
             )}
@@ -120,23 +133,23 @@ export const ProfileCard: React.FC<ProfileCardProps> = (props) => {
             />
             <Input
                 value={data?.username}
-                placeholder={t("Логин")}
+                placeholder={t('Логин')}
                 className={cls.input}
                 onChange={onChangeUsername}
                 readonly={readonly}
             />
-            <CurrenceSelect 
+            <CurrenceSelect
                 className={cls.input}
-                value={data?.currency} 
-                onChange={onChangeCurrency} 
+                value={data?.currency}
+                onChange={onChangeCurrency}
                 readonly={readonly}
             />
-            <CountrySelector 
+            <CountrySelector
                 className={cls.input}
-                value={data?.country} 
-                onChange={onChangeCountry} 
+                value={data?.country}
+                onChange={onChangeCountry}
                 readonly={readonly}
             />
         </VStack>
     );
-}
+};

@@ -14,22 +14,20 @@ const LangSwitcher: React.FC<LangSwitcherProps> = memo((props) => {
 
     const { t, i18n } = useTranslation();
 
-    const toggle = ()=> {
-        i18n.changeLanguage(i18n.language === 'ru' ? 'en' : 'ru')
-    }
+    const toggle = () => {
+        i18n.changeLanguage(i18n.language === 'ru' ? 'en' : 'ru');
+    };
 
     return (
-        <Button 
+        <Button
             className={classNames('', {}, [className])}
-            theme={ButtonTheme.CLEAR} 
+            theme={ButtonTheme.CLEAR}
             onClick={toggle}
         >
             {t(short ? 'Короткий язык' : 'Язык')}
         </Button>
     );
-})
+});
 
-
-
-LangSwitcher.displayName = 'LangSwitcher'; 
+LangSwitcher.displayName = 'LangSwitcher';
 export default LangSwitcher;

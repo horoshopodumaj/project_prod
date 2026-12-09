@@ -1,40 +1,36 @@
-import React, { memo, Suspense, useCallback } from 'react'
-import { Route, Routes } from 'react-router-dom'
-import { AppRoutesProps } from "@/shared/types/router"
-import { PageLoader } from '@/shared/ui/PageLoader'
-import { RequireAuth } from './RequireAuth'
-import { routeConfig } from '../config/routeConfig'
+import React, { memo, Suspense, useCallback } from 'react';
+import { Route, Routes } from 'react-router-dom';
+import { AppRoutesProps } from '@/shared/types/router';
+import { PageLoader } from '@/shared/ui/PageLoader';
+import { RequireAuth } from './RequireAuth';
+import { routeConfig } from '../config/routeConfig';
 
-const AppRouter = () => { 
-    const renderWithWrapper = useCallback((route: AppRoutesProps)=> {
-        const element = (
-            <>
-                {route.element}
-            </>
-        )
+const AppRouter = () => {
+    const renderWithWrapper = useCallback((route: AppRoutesProps) => {
+        const element = <>{route.element}</>;
 
         return (
-            <Route 
-                key={route.path} 
-                path={route.path} 
-                element={(
-                    route.authOnly  ? (
+            <Route
+                key={route.path}
+                path={route.path}
+                element={
+                    route.authOnly ? (
                         <RequireAuth roles={route?.roles}>
                             {element}
                         </RequireAuth>
-                    ) : element
-                )}
+                    ) : (
+                        element
+                    )
+                }
             />
-        )
-    }, [])
+        );
+    }, []);
 
     return (
-        <Suspense fallback={<PageLoader/>}>
-            <Routes>
-                {Object.values(routeConfig).map(renderWithWrapper) }
-            </Routes>
+        <Suspense fallback={<PageLoader />}>
+            <Routes>{Object.values(routeConfig).map(renderWithWrapper)}</Routes>
         </Suspense>
-    )
-}
+    );
+};
 
-export default memo(AppRouter)
+export default memo(AppRouter);

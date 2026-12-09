@@ -1,3 +1,3 @@
-import { ArticleRatingAsync as ArticleRating} from "./ui/ArticleRating.async";
+import { ArticleRatingAsync as ArticleRating } from './ui/ArticleRating.async';
 
-export { ArticleRating }
+export { ArticleRating };

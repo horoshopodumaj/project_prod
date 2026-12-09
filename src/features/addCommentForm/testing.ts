@@ -1,3 +1,3 @@
-import { addCommentFormReducer } from "./model/slice/addCommentFormSlice";
+import { addCommentFormReducer } from './model/slice/addCommentFormSlice';
 
-export { addCommentFormReducer }
+export { addCommentFormReducer };

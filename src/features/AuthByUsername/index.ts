@@ -1,8 +1,5 @@
-import { loginActions } from "./model/slice/loginSlice";
-import { LoginModal } from "./ui/LoginModal/LoginModal";
-import { LoginSchema } from "./model/types/loginSchema";
+import { loginActions } from './model/slice/loginSlice';
+import { LoginModal } from './ui/LoginModal/LoginModal';
+import { LoginSchema } from './model/types/loginSchema';
 
-
-
-
-export { LoginModal, loginActions, type LoginSchema }
+export { LoginModal, loginActions, type LoginSchema };

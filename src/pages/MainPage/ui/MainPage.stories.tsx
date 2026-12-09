@@ -19,7 +19,7 @@ const Template: ComponentStory<typeof MainPage> = () => <MainPage />;
 
 export const Light = Template.bind({});
 Light.args = {};
-Light.decorators = [StoreDecorators({})]
+Light.decorators = [StoreDecorators({})];
 
 export const Dark = Template.bind({});
 Dark.args = {};

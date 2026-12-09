@@ -7,7 +7,7 @@ import { Theme } from '@/shared/const/theme';
 import ArticleDetailsPage from './ArticleDetailsPage';
 import { StoreDecorators } from '@/shared/config/storybook/StoreDecorator/StoreDecorators';
 import { Article, ArticleBlockType, ArticleType } from '@/entities/Article';
-import Icon from '@/shared/assets/icons/js.png'
+import Icon from '@/shared/assets/icons/js.png';
 import withMock from 'storybook-addon-mock';
 
 export default {
@@ -16,10 +16,12 @@ export default {
     argTypes: {
         backgroundColor: { control: 'color' },
     },
-    decorators: [withMock]
+    decorators: [withMock],
 } as ComponentMeta<typeof ArticleDetailsPage>;
 
-const Template: ComponentStory<typeof ArticleDetailsPage> = () => <ArticleDetailsPage />;
+const Template: ComponentStory<typeof ArticleDetailsPage> = () => (
+    <ArticleDetailsPage />
+);
 
 const article: Article = {
     id: '1',
@@ -63,54 +65,7 @@ const article: Article = {
 
 export const Light = Template.bind({});
 Light.args = {};
-Light.decorators = [StoreDecorators({
-    articleDetailsPage: {
-        comments: {
-            ids: ['1', '2'],
-            entities: {
-                '1': {
-                    user: {
-                        id: '1',
-                        username: 'user1'
-                    },
-                    id: '1',
-                    text: 'comment',
-                    articleId: '1'
-                },
-                '2': {
-                    user: {
-                        id: '2',
-                        username: 'user2'
-                    },
-                    id: '2',
-                    text: 'comment',
-                    articleId: '1'
-                },
-            }
-        },
-    },
-    articleDetails: {
-        data: article
-    }
-})];
-Light.parameters = {
-    mockData: [
-        {
-            url: `${__API__}/articles?_limit=3`,
-            method: 'GET',
-            status: 200,
-            response: [
-                {...article, id: 1},
-                {...article, id: 2},
-                {...article, id: 3},
-            ],
-        },
-    ],
-};
-
-export const Dark = Template.bind({});
-Dark.args = {};
-Dark.decorators = [ThemeDecorator(Theme.DARK),
+Light.decorators = [
     StoreDecorators({
         articleDetailsPage: {
             comments: {
@@ -119,28 +74,78 @@ Dark.decorators = [ThemeDecorator(Theme.DARK),
                     '1': {
                         user: {
                             id: '1',
-                            username: 'user1'
+                            username: 'user1',
                         },
                         id: '1',
                         text: 'comment',
-                        articleId: '1'
+                        articleId: '1',
                     },
                     '2': {
                         user: {
                             id: '2',
-                            username: 'user2'
+                            username: 'user2',
                         },
                         id: '2',
                         text: 'comment',
-                        articleId: '1'
+                        articleId: '1',
                     },
-                }
+                },
             },
         },
         articleDetails: {
-            data: article
-        }
-    })
+            data: article,
+        },
+    }),
+];
+Light.parameters = {
+    mockData: [
+        {
+            url: `${__API__}/articles?_limit=3`,
+            method: 'GET',
+            status: 200,
+            response: [
+                { ...article, id: 1 },
+                { ...article, id: 2 },
+                { ...article, id: 3 },
+            ],
+        },
+    ],
+};
+
+export const Dark = Template.bind({});
+Dark.args = {};
+Dark.decorators = [
+    ThemeDecorator(Theme.DARK),
+    StoreDecorators({
+        articleDetailsPage: {
+            comments: {
+                ids: ['1', '2'],
+                entities: {
+                    '1': {
+                        user: {
+                            id: '1',
+                            username: 'user1',
+                        },
+                        id: '1',
+                        text: 'comment',
+                        articleId: '1',
+                    },
+                    '2': {
+                        user: {
+                            id: '2',
+                            username: 'user2',
+                        },
+                        id: '2',
+                        text: 'comment',
+                        articleId: '1',
+                    },
+                },
+            },
+        },
+        articleDetails: {
+            data: article,
+        },
+    }),
 ];
 Dark.parameters = {
     mockData: [
@@ -149,9 +154,9 @@ Dark.parameters = {
             method: 'GET',
             status: 200,
             response: [
-                {...article, id: 1},
-                {...article, id: 2},
-                {...article, id: 3},
+                { ...article, id: 1 },
+                { ...article, id: 2 },
+                { ...article, id: 3 },
             ],
         },
     ],

@@ -26,10 +26,10 @@ Dark.decorators = [ThemeDecorator(Theme.DARK), StoreDecorators({})];
 
 export const AuthUser = Template.bind({});
 AuthUser.args = {};
-AuthUser.decorators = [StoreDecorators({
-    user: {
-        authData: {
-            
-        }
-    }
-})];
+AuthUser.decorators = [
+    StoreDecorators({
+        user: {
+            authData: {},
+        },
+    }),
+];

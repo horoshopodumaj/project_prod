@@ -1,5 +1,5 @@
-import { buildSelector } from "@/shared/lib/store";
+import { buildSelector } from '@/shared/lib/store';
 
-
-export const [userCounterValue, getCounterValue] = buildSelector((state)=> state.counter.value)
-
+export const [userCounterValue, getCounterValue] = buildSelector(
+    (state) => state.counter.value,
+);

@@ -1,7 +1,7 @@
 import React from 'react';
 import { ComponentStory, ComponentMeta } from '@storybook/react';
 import { Popover } from './Popover';
-//eslint-disable-next-line 
+//eslint-disable-next-line
 import { NotificationList } from '@/entities/Notification';
 import Button from '../../../Button/Button';
 import { StoreDecorators } from '@/shared/config/storybook/StoreDecorator/StoreDecorators';
@@ -13,21 +13,27 @@ export default {
     argTypes: {
         backgroundColor: { control: 'color' },
     },
-    decorators: [withMock,
-        (Story) => <div style={{padding: 100}}><Story/></div>,
-        StoreDecorators({})
-    ]
-
+    decorators: [
+        withMock,
+        (Story) => (
+            <div style={{ padding: 100 }}>
+                <Story />
+            </div>
+        ),
+        StoreDecorators({}),
+    ],
 } as ComponentMeta<typeof Popover>;
 
-const Template: ComponentStory<typeof Popover> = (args) => <Popover {...args}  />;
+const Template: ComponentStory<typeof Popover> = (args) => (
+    <Popover {...args} />
+);
 
 const notification = {
-    "id": "1",
-    "title": "Уведомление 1",
-    "description": "Произошло какое-то событие",
-    "userId": "1"
-}
+    id: '1',
+    title: 'Уведомление 1',
+    description: 'Произошло какое-то событие',
+    userId: '1',
+};
 
 export const BottomLeft = Template.bind({});
 BottomLeft.args = {
@@ -42,9 +48,9 @@ BottomLeft.parameters = {
             method: 'GET',
             status: 200,
             response: [
-                {...notification, id: 1},
-                {...notification, id: 2},
-                {...notification, id: 3},
+                { ...notification, id: 1 },
+                { ...notification, id: 2 },
+                { ...notification, id: 3 },
             ],
         },
     ],
@@ -53,7 +59,7 @@ BottomLeft.parameters = {
 export const BottomRight = Template.bind({});
 BottomRight.args = {
     children: <NotificationList />,
-    trigger: <Button>Open</Button>
+    trigger: <Button>Open</Button>,
 };
 BottomRight.parameters = {
     mockData: [
@@ -62,9 +68,9 @@ BottomRight.parameters = {
             method: 'GET',
             status: 200,
             response: [
-                {...notification, id: 1},
-                {...notification, id: 2},
-                {...notification, id: 3},
+                { ...notification, id: 1 },
+                { ...notification, id: 2 },
+                { ...notification, id: 3 },
             ],
         },
     ],
@@ -83,9 +89,9 @@ TopRight.parameters = {
             method: 'GET',
             status: 200,
             response: [
-                {...notification, id: 1},
-                {...notification, id: 2},
-                {...notification, id: 3},
+                { ...notification, id: 1 },
+                { ...notification, id: 2 },
+                { ...notification, id: 3 },
             ],
         },
     ],
@@ -104,9 +110,9 @@ TopLeft.parameters = {
             method: 'GET',
             status: 200,
             response: [
-                {...notification, id: 1},
-                {...notification, id: 2},
-                {...notification, id: 3},
+                { ...notification, id: 1 },
+                { ...notification, id: 2 },
+                { ...notification, id: 3 },
             ],
         },
     ],

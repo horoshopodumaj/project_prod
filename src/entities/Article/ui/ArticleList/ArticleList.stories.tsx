@@ -1,10 +1,13 @@
 import React from 'react';
 import { ComponentMeta, ComponentStory } from '@storybook/react';
 import { Article } from '../../model/types/article';
-import { ArticleBlockType, ArticleView, ArticleType } from "../../model/const/const";
-import  { ArticleList } from './ArticleList';
-import Icon from '@/shared/assets/icons/js.png'
-
+import {
+    ArticleBlockType,
+    ArticleView,
+    ArticleType,
+} from '../../model/const/const';
+import { ArticleList } from './ArticleList';
+import Icon from '@/shared/assets/icons/js.png';
 
 export default {
     title: 'entities/ArticleList',
@@ -14,7 +17,9 @@ export default {
     },
 } as ComponentMeta<typeof ArticleList>;
 
-const Template: ComponentStory<typeof ArticleList> = (args) => <ArticleList {...args} />;
+const Template: ComponentStory<typeof ArticleList> = (args) => (
+    <ArticleList {...args} />
+);
 
 const article: Article = {
     id: '1',
@@ -22,9 +27,9 @@ const article: Article = {
     subtitle: 'Что нового в JS за 2022 год?',
     img: Icon,
     views: 1022,
-    "user": {
-        "id": '1',
-        "username": 'wdffg',
+    user: {
+        id: '1',
+        username: 'wdffg',
     },
     createdAt: '26.02.2022',
     type: [ArticleType.IT],
@@ -60,10 +65,8 @@ export const Tiled = Template.bind({});
 Tiled.args = {
     articles: [article],
     view: ArticleView.TILED,
-    isLoading: false
+    isLoading: false,
 };
-
-
 
 export const LoadingTiled = Template.bind({});
 LoadingTiled.args = {
@@ -75,13 +78,11 @@ export const List = Template.bind({});
 List.args = {
     articles: [article],
     view: ArticleView.LIST,
-    isLoading: false
+    isLoading: false,
 };
 
 export const LoadingList = Template.bind({});
 LoadingList.args = {
     view: ArticleView.LIST,
-    isLoading: true
+    isLoading: true,
 };
-
-

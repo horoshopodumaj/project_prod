@@ -6,12 +6,11 @@ import withMock from 'storybook-addon-mock';
 import { StoreDecorators } from '@/shared/config/storybook/StoreDecorator/StoreDecorators';
 import { Notification } from '../../model/types/notification';
 
-
 const notification: Notification = {
-    "id": "1",
-    "title": "Уведомление 1",
-    "description": "Произошло какое-то событие",
-}
+    id: '1',
+    title: 'Уведомление 1',
+    description: 'Произошло какое-то событие',
+};
 
 export default {
     title: 'entities/NotificationList',
@@ -19,15 +18,16 @@ export default {
     argTypes: {
         backgroundColor: { control: 'color' },
     },
-    decorators: [withMock]
+    decorators: [withMock],
 } as ComponentMeta<typeof NotificationList>;
 
-const Template: ComponentStory<typeof NotificationList> = (args) => <NotificationList {...args} />;
-
+const Template: ComponentStory<typeof NotificationList> = (args) => (
+    <NotificationList {...args} />
+);
 
 export const Primary = Template.bind({});
 Primary.args = {};
-Primary.decorators = [StoreDecorators({})]
+Primary.decorators = [StoreDecorators({})];
 Primary.parameters = {
     mockData: [
         {
@@ -35,10 +35,10 @@ Primary.parameters = {
             method: 'GET',
             status: 200,
             response: [
-                {...notification, id: '1'},
-                {...notification, id: '2'},
-                {...notification, id: '3'},
-                {...notification, id: '4'},
+                { ...notification, id: '1' },
+                { ...notification, id: '2' },
+                { ...notification, id: '3' },
+                { ...notification, id: '4' },
             ],
         },
     ],
@@ -46,7 +46,7 @@ Primary.parameters = {
 
 export const Delay = Template.bind({});
 Delay.args = {};
-Delay.decorators = [StoreDecorators({})]
+Delay.decorators = [StoreDecorators({})];
 Delay.parameters = {
     mockData: [
         {
@@ -54,13 +54,12 @@ Delay.parameters = {
             method: 'GET',
             status: 200,
             response: [
-                {...notification, id: '1'},
-                {...notification, id: '2'},
-                {...notification, id: '3'},
-                {...notification, id: '4'},
+                { ...notification, id: '1' },
+                { ...notification, id: '2' },
+                { ...notification, id: '3' },
+                { ...notification, id: '4' },
             ],
             delay: 5000,
         },
     ],
 };
-

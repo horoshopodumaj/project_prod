@@ -10,14 +10,14 @@ interface ArticleEditPageProps {
 
 const ArticleEditPage: React.FC<ArticleEditPageProps> = (props) => {
     const { className } = props;
-    const {id} = useParams<{id: string}>();
-    const isEdit = Boolean(id)
+    const { id } = useParams<{ id: string }>();
+    const isEdit = Boolean(id);
 
     return (
         <Page className={classNames(cls.articleEditPage, {}, [className])}>
-            {isEdit ?` ARTICLE EDIT ${id}`: "CREATE ARTICLE"}
+            {isEdit ? ` ARTICLE EDIT ${id}` : 'CREATE ARTICLE'}
         </Page>
     );
-}
+};
 
-export default memo(ArticleEditPage)
+export default memo(ArticleEditPage);

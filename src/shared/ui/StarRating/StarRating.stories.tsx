@@ -11,18 +11,17 @@ export default {
     },
 } as ComponentMeta<typeof StarRating>;
 
-const Template: ComponentStory<typeof StarRating> = (args) => <StarRating {...args} />;
+const Template: ComponentStory<typeof StarRating> = (args) => (
+    <StarRating {...args} />
+);
 
 export const Normal = Template.bind({});
 Normal.args = {
-    size: 50
+    size: 50,
 };
 
 export const SelectedFour = Template.bind({});
 SelectedFour.args = {
     size: 50,
-    selectedStars: 4
+    selectedStars: 4,
 };
-
-
-

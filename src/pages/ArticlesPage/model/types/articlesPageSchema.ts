@@ -1,6 +1,11 @@
-import { EntityState } from "@reduxjs/toolkit";
-import { Article, ArticleView, ArticleSortField, ArticleType } from "@/entities/Article";
-import { SortOrder } from "@/shared/types/sort";
+import { EntityState } from '@reduxjs/toolkit';
+import {
+    Article,
+    ArticleView,
+    ArticleSortField,
+    ArticleType,
+} from '@/entities/Article';
+import { SortOrder } from '@/shared/types/sort';
 
 export interface ArticlesPageSchema extends EntityState<Article> {
     isLoading?: boolean;
@@ -18,7 +23,5 @@ export interface ArticlesPageSchema extends EntityState<Article> {
     search: string;
     type: ArticleType;
 
-
     _inited: boolean;
-
 }

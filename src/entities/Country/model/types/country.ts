@@ -1,7 +1,7 @@
 export enum Country {
-    Russia = "Russia",
-    Belarus = "Belarus",
-    Armenia = "Armenia",
-    Georgia = "Georgia",
-    China = "China"
+    Russia = 'Russia',
+    Belarus = 'Belarus',
+    Armenia = 'Armenia',
+    Georgia = 'Georgia',
+    China = 'China',
 }

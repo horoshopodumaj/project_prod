@@ -1,3 +1,3 @@
-import { ProfileRatingAsync as ProfileRating } from "./ui/ProfileRating.async";
+import { ProfileRatingAsync as ProfileRating } from './ui/ProfileRating.async';
 
-export { ProfileRating }
+export { ProfileRating };

@@ -6,18 +6,22 @@ import { Code } from '@/shared/ui/Code';
 
 interface ArticleCodeBlockComponentProps {
     className?: string;
-    block: ArticleCodeBlock
+    block: ArticleCodeBlock;
 }
 
-export const ArticleCodeBlockComponent: React.FC<ArticleCodeBlockComponentProps> = memo((props) => {
-    const { className, block } = props;
+export const ArticleCodeBlockComponent: React.FC<ArticleCodeBlockComponentProps> =
+    memo((props) => {
+        const { className, block } = props;
 
-    return (
-        <div className={classNames(cls.articleCodeBlockComponent, {}, [className])}>
-            <Code text={block.code}/>
-        </div>
-    );
-})
+        return (
+            <div
+                className={classNames(cls.articleCodeBlockComponent, {}, [
+                    className,
+                ])}
+            >
+                <Code text={block.code} />
+            </div>
+        );
+    });
 
-
-ArticleCodeBlockComponent.displayName = "ArticleCodeBlockComponent";
+ArticleCodeBlockComponent.displayName = 'ArticleCodeBlockComponent';

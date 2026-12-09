@@ -10,19 +10,22 @@ interface ArticleImageBlockComponentProps {
     block: ArticleImageBlock;
 }
 
-export const ArticleImageBlockComponent: React.FC<ArticleImageBlockComponentProps> = 
-memo((props) => {
-    const { className, block } = props;
+export const ArticleImageBlockComponent: React.FC<ArticleImageBlockComponentProps> =
+    memo((props) => {
+        const { className, block } = props;
 
-    return (
-        <div className={classNames(cls.articleImageBlockComponent, {}, [className])}>
-            <img src={block.src} alt={block.title} className={cls.img}/>
-            {block.title && (
-                <Text text={block.title} align={TextAlign.CENTER}/>
-            )}
-        </div>
-    );
-})
+        return (
+            <div
+                className={classNames(cls.articleImageBlockComponent, {}, [
+                    className,
+                ])}
+            >
+                <img src={block.src} alt={block.title} className={cls.img} />
+                {block.title && (
+                    <Text text={block.title} align={TextAlign.CENTER} />
+                )}
+            </div>
+        );
+    });
 
-
-ArticleImageBlockComponent.displayName = "ArticleImageBlockComponent";
+ArticleImageBlockComponent.displayName = 'ArticleImageBlockComponent';

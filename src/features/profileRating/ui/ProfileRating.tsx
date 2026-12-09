@@ -16,44 +16,50 @@ const ProfileRating: React.FC<ProfileRatingProps> = (props) => {
     const { className, profileId } = props;
     const { t } = useTranslation();
     const userData = useSelector(getUserAuthData);
-    const { data, isLoading } = 
-        useProfileRating(profileId ? { userId: userData?.id ?? '', profileId } : skipToken);
+    const { data, isLoading } = useProfileRating(
+        profileId ? { userId: userData?.id ?? '', profileId } : skipToken,
+    );
 
-    const [rateProfileMutation] = useRateProfile()
+    const [rateProfileMutation] = useRateProfile();
 
     const rating = data?.[0];
 
+    const handleRateProfile = useCallback(
+        (starsCount: number, feedback?: string) => {
+            try {
+                rateProfileMutation({
+                    profileId: profileId ?? '',
+                    userId: userData?.id ?? '',
+                    rate: starsCount,
+                    feedback: feedback ?? '',
+                });
+            } catch (error) {
+                console.log(error);
+            }
+        },
+        [profileId, rateProfileMutation, userData?.id],
+    );
 
-    const handleRateProfile = useCallback((starsCount: number, feedback?: string)=> {
-        try {
-            rateProfileMutation({
-                profileId: profileId ?? '',
-                userId: userData?.id ?? '',
-                rate: starsCount,
-                feedback: feedback ?? ''
-            })
-        } catch (error) {
-            console.log(error)
-        }
+    const onAccept = useCallback(
+        (starsCount: number, feedback?: string) => {
+            handleRateProfile(starsCount, feedback);
+        },
+        [handleRateProfile],
+    );
 
-    }, [profileId, rateProfileMutation, userData?.id])
+    const onCancel = useCallback(
+        (starsCount: number) => {
+            handleRateProfile(starsCount);
+        },
+        [handleRateProfile],
+    );
 
-
-    const onAccept = useCallback((starsCount: number, feedback?: string)=> {
-        handleRateProfile(starsCount, feedback)
-    }, [handleRateProfile])
-
-    const onCancel = useCallback((starsCount: number)=> {
-        handleRateProfile(starsCount)
-    }, [handleRateProfile])
-
-
-    if(isLoading) {
-        return <Skeleton width={'100%'} height={120}/>
+    if (isLoading) {
+        return <Skeleton width={'100%'} height={120} />;
     }
 
     return (
-        <RatingCard 
+        <RatingCard
             className={className}
             title={t('Оцените профиль')}
             feedbackTitle={t('Оставьте свой отзыв на профиль')}
@@ -62,8 +68,7 @@ const ProfileRating: React.FC<ProfileRatingProps> = (props) => {
             onAccept={onAccept}
             onCancel={onCancel}
         />
-
     );
-}
+};
 
 export default memo(ProfileRating);

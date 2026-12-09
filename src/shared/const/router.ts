@@ -1,8 +1,7 @@
-
 export enum AppRoutes {
     MAIN = 'main',
     ABOUT = 'about',
-    PROFILE = "profile",
+    PROFILE = 'profile',
     ARTICLES = 'articles',
     ARTICLE_DETAILS = 'article_details',
     ARTICLE_CREATE = 'article_create',
@@ -10,7 +9,7 @@ export enum AppRoutes {
     ADMIN_PANEL = 'admin_panel',
     FORBIDDEN = 'forbidden',
     //last
-    NOT_FOUND = 'not_found'
+    NOT_FOUND = 'not_found',
 }
 
 export const getRouteMain = () => `/`;
@@ -22,4 +21,3 @@ export const getRouteArticleCreate = () => `/articles/new`;
 export const getRouteArticleEdit = (id: string) => `/articles/${id}/edit`;
 export const getRouteAdminPanel = () => `/admin`;
 export const getRouteForbidden = () => `/forbidden`;
-

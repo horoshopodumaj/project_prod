@@ -1,43 +1,43 @@
-import { MutableRefObject, useEffect, useRef } from "react";
+import { MutableRefObject, useEffect, useRef } from 'react';
 
 export interface UseInfiniteScrollOptions {
-    callback?: ()=> void;
+    callback?: () => void;
     triggerRef: MutableRefObject<HTMLElement>;
-    wrapperRef: MutableRefObject<HTMLElement>
+    wrapperRef: MutableRefObject<HTMLElement>;
 }
 
-
-export function useInfiniteScroll({callback, triggerRef, wrapperRef}:UseInfiniteScrollOptions){
+export function useInfiniteScroll({
+    callback,
+    triggerRef,
+    wrapperRef,
+}: UseInfiniteScrollOptions) {
     const observer = useRef<IntersectionObserver | null>(null);
 
-    useEffect(()=> {
+    useEffect(() => {
         const wrapperElement = wrapperRef.current;
         const triggerElement = triggerRef.current;
 
-        if(callback) {
+        if (callback) {
             const options = {
                 root: wrapperElement,
-                rootMargin: "0px",
-                scrollMargin: "0px",
+                rootMargin: '0px',
+                scrollMargin: '0px',
                 threshold: 1.0,
             };
 
-            observer.current = new IntersectionObserver(([entry])=> {
-                if(entry.isIntersecting) {
-                    callback()
-
+            observer.current = new IntersectionObserver(([entry]) => {
+                if (entry.isIntersecting) {
+                    callback();
                 }
             }, options);
 
             observer.current.observe(triggerElement);
         }
 
-
-        return ()=> {
-            if(observer.current && triggerElement) {
-                observer.current.unobserve(triggerElement)
+        return () => {
+            if (observer.current && triggerElement) {
+                observer.current.unobserve(triggerElement);
             }
-        }
-
-    }, [triggerRef, wrapperRef, callback])
+        };
+    }, [triggerRef, wrapperRef, callback]);
 }

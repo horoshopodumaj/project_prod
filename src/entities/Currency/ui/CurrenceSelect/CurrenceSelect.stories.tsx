@@ -10,13 +10,13 @@ export default {
         backgroundColor: { control: 'color' },
     },
     args: {
-        to: '/'
-    }
+        to: '/',
+    },
 } as ComponentMeta<typeof CurrenceSelect>;
 
-const Template: ComponentStory<typeof CurrenceSelect> = (args) => <CurrenceSelect {...args} />;
+const Template: ComponentStory<typeof CurrenceSelect> = (args) => (
+    <CurrenceSelect {...args} />
+);
 
 export const Primary = Template.bind({});
 Primary.args = {};
-
-

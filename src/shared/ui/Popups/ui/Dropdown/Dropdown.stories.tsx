@@ -11,7 +11,9 @@ export default {
     },
 } as ComponentMeta<typeof Dropdown>;
 
-const Template: ComponentStory<typeof Dropdown> = (args) => <Dropdown {...args} />;
+const Template: ComponentStory<typeof Dropdown> = (args) => (
+    <Dropdown {...args} />
+);
 
 export const Primary = Template.bind({});
 Primary.args = {
@@ -20,18 +22,18 @@ Primary.args = {
         {
             content: '123',
             id: 1,
-            onClick: console.log
+            onClick: console.log,
         },
         {
             content: '1234',
             disabled: true,
             id: 2,
-            onClick: console.log
+            onClick: console.log,
         },
         {
             content: '1235',
             id: 3,
-            onClick: console.log
+            onClick: console.log,
         },
-    ]
+    ],
 };
