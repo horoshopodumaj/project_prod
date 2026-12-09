@@ -21,4 +21,10 @@ describe('Пользователь заходит на страницу со с�
         cy.getByTestId('ArticlesPage.search').clear().type('ruby')
         cy.getByTestId('ArticleListItem').should('have.length', 1)
     })
+
+    it.skip('Ошибочный тест', () => {
+        cy.getByTestId('ArticleList').should('exist')
+        cy.getByTestId('ArticleListItem').should('have.length.greaterThan', 3)
+        cy.get('tioi').should('exist')
+    })
 })
