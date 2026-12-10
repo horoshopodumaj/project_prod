@@ -34,6 +34,10 @@ const article: Article = {
     user: {
         id: '1',
         username: 'Ulbi tv',
+        features: {
+            isArticleRatingEnabled: true,
+            isCounterEnabled: true,
+        },
     },
     blocks: [
         {
@@ -75,6 +79,10 @@ Light.decorators = [
                         user: {
                             id: '1',
                             username: 'user1',
+                            features: {
+                                isArticleRatingEnabled: true,
+                                isCounterEnabled: true,
+                            },
                         },
                         id: '1',
                         text: 'comment',
@@ -84,6 +92,10 @@ Light.decorators = [
                         user: {
                             id: '2',
                             username: 'user2',
+                            features: {
+                                isArticleRatingEnabled: false,
+                                isCounterEnabled: false,
+                            },
                         },
                         id: '2',
                         text: 'comment',
@@ -125,6 +137,10 @@ Dark.decorators = [
                         user: {
                             id: '1',
                             username: 'user1',
+                            features: {
+                                isArticleRatingEnabled: true,
+                                isCounterEnabled: true,
+                            },
                         },
                         id: '1',
                         text: 'comment',
@@ -134,6 +150,10 @@ Dark.decorators = [
                         user: {
                             id: '2',
                             username: 'user2',
+                            features: {
+                                isArticleRatingEnabled: false,
+                                isCounterEnabled: false,
+                            },
                         },
                         id: '2',
                         text: 'comment',
