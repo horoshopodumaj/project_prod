@@ -16,7 +16,7 @@ import { ArticleDetailsPageHeader } from '../ArticleDetailsPageHeader/ArticleDet
 import { ArticleRecommendationsList } from '@/features/articleRecommendationsList';
 import { ArticleDetailsComments } from '../ArticleDetailsComments/ArticleDetailsComments';
 import { ArticleRating } from '@/features/articleRating';
-import { getFeatureFlags } from '@/shared/lib/features';
+import { getFeatureFlags, toggleFeatures } from '@/shared/lib/features';
 import { Counter } from '@/entities/Counter';
 
 interface ArticleDetailsPageProps {
@@ -35,6 +35,12 @@ const ArticleDetailsPage: React.FC<ArticleDetailsPageProps> = (props) => {
     const isArticleRatingEnabled = getFeatureFlags('isArticleRatingEnabled');
     const isCounterEnabled = getFeatureFlags('isCounterEnabled');
 
+    const counter = toggleFeatures({
+        name: 'isCounterEnabled',
+        on: () => <Counter />,
+        off: () => <ArticleRating articleId={id} />,
+    });
+
     return (
         <DymanicModuleLoader reducers={reducers}>
             <Page
@@ -43,7 +49,7 @@ const ArticleDetailsPage: React.FC<ArticleDetailsPageProps> = (props) => {
                 <VStack gap="16" max>
                     <ArticleDetailsPageHeader />
                     <ArticleDetails id={id} />
-                    {isCounterEnabled && <Counter />}
+                    {counter}
                     {isArticleRatingEnabled && <ArticleRating articleId={id} />}
                     <ArticleRecommendationsList />
                     <ArticleDetailsComments id={id} />
