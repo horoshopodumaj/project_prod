@@ -23,7 +23,6 @@ const ThemeSwitcher: React.FC<ThemeSwitcherProps> = memo((props) => {
     const useToggleHandler = useCallback(() => {
         toggleTheme((newTheme) => {
             dispatch(saveJsonSettings({ theme: newTheme }));
-            document.body.className = newTheme;
         });
     }, [toggleTheme, dispatch]);
 

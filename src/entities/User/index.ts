@@ -10,6 +10,7 @@ import { UserSchema, User } from './model/types/user';
 import { UserRole } from './model/const/const';
 import { saveJsonSettings } from './model/services/saveJsonSettings';
 import { useJsonSettings } from './model/selectors/jsonSettings';
+import { initAuthData } from './model/services/initAuthData';
 
 export {
     userReducer,
@@ -24,4 +25,5 @@ export {
     getUserRoles,
     saveJsonSettings,
     useJsonSettings,
+    initAuthData,
 };
