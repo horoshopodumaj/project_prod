@@ -61,7 +61,8 @@ module.exports = {
                 'justify', 
                 'role',
                 'as',
-                'border'
+                'border',
+                'feature'
             ]
         }],
         'max-len': ['error', { 
