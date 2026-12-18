@@ -5,6 +5,8 @@ import { Theme } from '../../src/shared/const/theme';
 import { RouterDecorator } from '../../src/shared/config/storybook/RouterDecorator/RouterDecorator';
 import { SuspenceDecorator } 
     from '../../src/shared/config/storybook/SuspenceDecorator/SuspenceDecorator';
+import { StoreDecorators } 
+    from '../../src/shared/config/storybook/StoreDecorator/StoreDecorators';
 
 export const parameters = {
     actions: { argTypesRegex: '^on[A-Z].*' },
@@ -28,4 +30,4 @@ addDecorator(StyleDecorator);
 addDecorator(ThemeDecorator(Theme.LIGHT));
 addDecorator(RouterDecorator);
 addDecorator(SuspenceDecorator);
-
+addDecorator(StoreDecorators({ user: {} }));

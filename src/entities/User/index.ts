@@ -8,7 +8,8 @@ import {
 import { userActions, userReducer } from './model/slice/userSlice';
 import { UserSchema, User } from './model/types/user';
 import { UserRole } from './model/const/const';
-import { useJsonSettingsByKey } from './model/selectors/jsonSettings';
+import { saveJsonSettings } from './model/services/saveJsonSettings';
+import { useJsonSettings } from './model/selectors/jsonSettings';
 
 export {
     userReducer,
@@ -21,5 +22,6 @@ export {
     isUserAdmin,
     isUserManager,
     getUserRoles,
-    useJsonSettingsByKey,
+    saveJsonSettings,
+    useJsonSettings,
 };
