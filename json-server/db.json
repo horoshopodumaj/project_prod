@@ -743,7 +743,8 @@
             "jsonSettings": {
                 "theme": "app_orange_theme",
                 "isFirstVisit": true,
-                "settingsPageHasBeenOpen": false
+                "settingsPageHasBeenOpen": false,
+                "isArticlesPageHasBeenOpen": true
             },
             "avatar": "https://thumbs.dreamstime.com/b/d-icon-avatar-cartoon-cute-freelancer-woman-working-online-learning-laptop-transparent-png-background-works-embodying-345422695.jpg"
         },
